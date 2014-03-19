@@ -64,9 +64,9 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.4p1
-%define openssh_rel 1
+%define openssh_rel 8
 %define pam_ssh_agent_ver 0.9.3
-%define pam_ssh_agent_rel 1
+%define pam_ssh_agent_rel 8
 
 Summary: An open source implementation of SSH protocol versions 1 and 2
 Name: openssh
@@ -182,8 +182,19 @@ Patch901: openssh-6.3p1-kuserok.patch
 Patch902: openssh-6.3p1-krb5-use-default_ccache_name.patch
 # increase the size of the Diffie-Hellman groups (#1010607)
 Patch903: openssh-6.3p1-increase-size-of-DF-groups.patch
-# don't test ecdsa-521 keys (#969342)
-Patch1000: openssh-6.2p2-dont-test-ecdsa-521-keys.patch
+# FIPS mode - adjust the key echange DH groups and ssh-keygen according to SP800-131A (#1001748)
+Patch904: openssh-6.4p1-FIPS-mode-SP800-131A.patch
+# Run ssh-copy-id in the legacy mode when SSH_COPY_ID_LEGACY variable is set (#969375
+Patch905: openssh-6.4p1-legacy-ssh-copy-id.patch
+# Use tty allocation for a remote scp (#985650)
+Patch906: openssh-6.4p1-fromto-remote.patch
+# ssh-keygen - relative-specified certificate expiry time should be relative to current time and
+# not the validity start time (#1058234)
+Patch907: openssh-6.4p1-ssh-keygen-V.patch
+# use the size of security of 3des for DH (#1053107)
+Patch908: openssh-6.4p1-3des-dh-size.patch
+# ignore environment variables with embedded '=' or '\0' characters (#1077843)
+Patch909: openssh-6.4p1-ignore-bad-env-var.patch
 
 
 License: BSD
@@ -405,7 +416,12 @@ popd
 %patch901 -p1 -b .kuserok
 %patch902 -p1 -b .ccache_name
 %patch903 -p1 -b .dh
-%patch1000 -p1 -b .ecc
+%patch904 -p1 -b .SP800-131A
+%patch905 -p1 -b .legacy-ssh-copy-id
+%patch906 -p1 -b .fromto-remote
+%patch907 -p1 -b .ssh-keygen-V
+%patch908 -p1 -b .3des-dh-size
+%patch909 -p1 -b .bad-env-var
 
 %if 0
 # Nothing here yet
@@ -720,6 +736,35 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Mar 19 2014 Petr Lautrbach <plautrba@redhat.com> 6.4p1-8 + 0.9.3-8
+- ignore environment variables with embedded '=' or '\0' characters (#1077843)
+
+* Tue Jan 28 2014 Petr Lautrbach <plautrba@redhat.com> 6.4p1-7 + 0.9.3-8
+- log fipscheck verification message into syslog authpriv
+- ssh-keygen - relative-specified certificate expiry time should be relative
+  to current time and not the validity start time (#1058234)
+- use the size of security of 3des for DH (#1053107)
+- ssh-copy-id.1 man page fix (#1058792)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 6.4p1-6
+- Mass rebuild 2014-01-24
+
+* Mon Jan 20 2014 Petr Lautrbach <plautrba@redhat.com> 6.4p1-5 + 0.9.3-8
+- use tty allocation for a remote scp (#985650)
+- run ssh-copy-id in the legacy mode when SSH_COPY_ID_LEGACY variable is set (#969375)
+- FIPS mode - adjust the key echange DH groups and ssh-keygen according toSP800-131A (#1001748)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 6.4p1-4
+- Mass rebuild 2013-12-27
+
+* Wed Dec 11 2013 Petr Lautrbach <plautrba@redhat.com> 6.4p1-3 + 0.9.3-8
+- sshd-keygen - use correct permissions on ecdsa host key (#1023945)
+- use only rsa and ecdsa host keys by default
+
+* Tue Nov 26 2013 Petr Lautrbach <plautrba@redhat.com> 6.4p1-2 + 0.9.3-1
+- fix fatal() cleanup in the audit patch (#1029074)
+- fix parsing logic of ldap.conf file (#1033662)
+
 * Fri Nov 08 2013 Petr Lautrbach <plautrba@redhat.com> 6.4p1-1 + 0.9.3-1
 - new upstream release
 
