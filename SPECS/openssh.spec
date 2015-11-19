@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 12
+%define openssh_rel 22
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -219,6 +219,31 @@ Patch916: openssh-6.6.1p1-ignore-SIGXFSZ-in-postauth.patch
 Patch918: openssh-6.6.1p1-log-in-chroot.patch
 # MLS labeling according to chosen sensitivity (#1202843)
 Patch919: openssh-6.6.1p1-mls-fix-labeling.patch
+# sshd test mode show all config values (#1187597)
+Patch920: openssh-6.6p1-test-mode-all-values.patch
+# Add sftp option to force mode of created files (#1191055)
+Patch921: openssh-6.6p1-sftp-force-permission.patch
+# TERM env variable is always accepted by sshd, regardless the empty AcceptEnv setting (#1162683)
+Patch922: openssh-6.6p1-document-TERM-env.patch
+# fix ssh-copy-id on non-sh remote shells (#1201758)
+Patch923: openssh-6.6p1-fix-ssh-copy-id-on-non-sh-shell.patch
+# fix memory problem (#1223218)
+Patch924: openssh-6.6p1-memory-problems.patch
+# Enhance AllowGroups documentation in man page (#1150007)
+Patch925: openssh-6.6p1-allowGroups-documentation.patch
+# authentication limits (MaxAuthTries) bypass [security] (#1246521)
+Patch926: openssh-6.6p1-authentication-limits-bypass.patch
+# CVE-2015-5352: Security fixes backported from openssh-6.9 (#1247864)
+# XSECURITY restrictions bypass under certain conditions in ssh(1) (#1238231)
+# weakness of agent locking (ssh-add -x) to password guessing (#1238238)
+Patch927: openssh-6.6p1-ssh-agent-and-xsecurity-bypass.patch
+# provide option GssKexAlgorithms to disable vulnerable groun1 kex
+Patch928: openssh-6.6p1-gssKexAlgorithms.patch
+# Vulnerabilities published with openssh-7.0 (#1265807):
+#  Privilege separation weakness related to PAM support
+#  Use-after-free bug related to PAM support
+Patch929: openssh-6.6p1-security-7.0.patch
+
 
 License: BSD
 Group: Applications/Internet
@@ -442,6 +467,16 @@ popd
 %patch918 -p1 -b .log-in-chroot
 %patch919 -p1 -b .mls-labels
 %patch802 -p1 -b .GSSAPIEnablek5users
+%patch920 -p1 -b .sshd-t
+%patch921 -p1 -b .sftp-force-mode
+%patch922 -p1 -b .term
+%patch923 -p1 -b .ssh-copy-id
+%patch924 -p1 -b .memory-problems
+%patch925 -p1 -b .allowGroups
+%patch926 -p1 -b .kbd
+%patch927 -p1 -b .xsecurity
+%patch928 -p1 -b .gsskexalg
+%patch929 -p1 -b .security7
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-fps
@@ -735,6 +770,7 @@ getent passwd sshd >/dev/null || \
 %files ldap
 %defattr(-,root,root)
 %doc HOWTO.ldap-keys openssh-lpk-openldap.schema openssh-lpk-sun.schema ldap.conf
+%doc openssh-lpk-openldap.ldif openssh-lpk-sun.ldif
 %attr(0755,root,root) %{_libexecdir}/openssh/ssh-ldap-helper
 %attr(0755,root,root) %{_libexecdir}/openssh/ssh-ldap-wrapper
 %attr(0644,root,root) %{_mandir}/man8/ssh-ldap-helper.8*
@@ -765,6 +801,57 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Fri Sep 25 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-22 + 0.9.3-9
+- Use the correct constant for glob limits (#1160377)
+
+* Thu Sep 24 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-21 + 0.9.3-9
+- Extend memory limit for remote glob in sftp acc. to stat limit (#1160377)
+
+* Thu Sep 24 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-20 + 0.9.3-9
+- Fix vulnerabilities published with openssh-7.0 (#1265807)
+ - Privilege separation weakness related to PAM support
+ - Use-after-free bug related to PAM support
+
+* Thu Sep 24 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-19 + 0.9.3-9
+- Increase limit of files for glob match in sftp to 8192 (#1160377)
+
+* Tue Aug 18 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-18 + 0.9.3-9
+- Add GSSAPIKexAlgorithms option for server and client application (#1253062)
+
+* Wed Jul 29 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-17 + 0.9.3-9
+- Security fixes released with openssh-6.9 (CVE-2015-5352) (#1247864)
+ - XSECURITY restrictions bypass under certain conditions in ssh(1) (#1238231)
+ - weakness of agent locking (ssh-add -x) to password guessing (#1238238)
+
+* Mon Jul 27 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-16 + 0.9.3-9
+- only query each keyboard-interactive device once (CVE-2015-5600) (#1245971)
+
+* Wed Jul 15 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-15 + 0.9.3-9
+- One more typo in manual page documenting TERM variable (#1162683)
+- Fix race condition with auditing messages answers (#1240613)
+
+* Mon Jun 15 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-14 + 0.9.3-9
+- Fix ldif schema to have correct spacing on newlines (#1184938)
+- Add missing values for sshd test mode (#1187597)
+- ssh-copy-id: tcsh doesnt work with multiline strings (#1201758)
+- Fix memory problems with newkeys and array transfers (#1223218)
+- Enhance AllowGroups documentation in man page (#1150007)
+
+* Mon May 11 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-13 + 0.9.3-9
+- Increase limit of files for glob match in sftp (#1160377)
+- Add pam_reauthorize.so to /etc/pam.d/sshd (#1204233)
+- Show all config values in sshd test mode (#1187597)
+- Document required selinux boolean for working ssh-ldap-helper (#1178116)
+- Consistent usage of pam_namespace in sshd (#1125110)
+- Fix auditing when using combination of ForcedCommand and PTY (#1199112)
+- Add sftp option to force mode of created files (#1197989)
+- Ability to specify an arbitrary LDAP filter in ldap.conf for ssh-ldap-helper (#1201753)
+- Provide documentation line for systemd service and socket (#1181591)
+- Provide LDIF version of LPK schema (#1184938)
+- Document TERM environment variable (#1162683)
+- Fix ssh-copy-id on non-sh remote shells (#1201758)
+- Do not read RSA1 hostkeys for HostBased authentication in FIPS (#1197666)
+
 * Thu Mar 19 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-12 + 0.9.3-9
 - Fix labeling in MLS according to selected sensitivity (#1202843)
 
