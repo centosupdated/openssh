@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 22
+%define openssh_rel 23
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -243,6 +243,9 @@ Patch928: openssh-6.6p1-gssKexAlgorithms.patch
 #  Privilege separation weakness related to PAM support
 #  Use-after-free bug related to PAM support
 Patch929: openssh-6.6p1-security-7.0.patch
+# Disable completely Roaming feature on client (#1298218) (#1298217)
+# Mitigates CVE-2016-0777 and CVE-2016-0778
+Patch930: openssh-6.6p1-disable-roaming.patch
 
 
 License: BSD
@@ -477,6 +480,7 @@ popd
 %patch927 -p1 -b .xsecurity
 %patch928 -p1 -b .gsskexalg
 %patch929 -p1 -b .security7
+%patch930 -p1 -b .roaming
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-fps
@@ -801,6 +805,10 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Jan 13 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-23 + 0.9.3-9
+- Disable undocumented feauture Roaming for good (#1298218)
+- prevents CVE-2016-0777 and CVE-2016-0778
+
 * Fri Sep 25 2015 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-22 + 0.9.3-9
 - Use the correct constant for glob limits (#1160377)
 
