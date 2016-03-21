@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 23
+%define openssh_rel 25
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -246,6 +246,10 @@ Patch929: openssh-6.6p1-security-7.0.patch
 # Disable completely Roaming feature on client (#1298218) (#1298217)
 # Mitigates CVE-2016-0777 and CVE-2016-0778
 Patch930: openssh-6.6p1-disable-roaming.patch
+# CVE-2016-3115: missing sanitisation of input for X11 forwarding (#1316829)
+Patch931: openssh-6.6p1-CVE-2016-3115.patch
+# CVE-2016-1908: possible fallback from untrusted X11 forwarding (#1298741)
+Patch932: openssh-6.6p1-fallback-X11-untrusted.patch
 
 
 License: BSD
@@ -481,6 +485,8 @@ popd
 %patch928 -p1 -b .gsskexalg
 %patch929 -p1 -b .security7
 %patch930 -p1 -b .roaming
+%patch931 -p1 -b .xauth
+%patch932 -p1 -b .untrusted
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-fps
@@ -805,6 +811,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Mar 16 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-25 + 0.9.3-9
+- CVE-2016-1908: possible fallback from untrusted to trusted X11 forwarding (#1298741)
+
+* Tue Mar 15 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-24 + 0.9.3-9
+- CVE-2016-3115: missing sanitisation of input for X11 forwarding (#1317818)
+
 * Wed Jan 13 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-23 + 0.9.3-9
 - Disable undocumented feauture Roaming for good (#1298218)
 - prevents CVE-2016-0777 and CVE-2016-0778
