@@ -404,10 +404,8 @@ rm -f $(cat %{SOURCE5})
 popd
 %endif
 
-%if %{WITH_SELINUX}
 %patch400 -p1 -b .role-mls
 %patch404 -p1 -b .privsep-selinux
-%endif
 
 %if %{ldap}
 %patch501 -p1 -b .ldap
