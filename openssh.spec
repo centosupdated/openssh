@@ -276,6 +276,7 @@ Summary: An open source SSH client applications
 Group: Applications/Internet
 Requires: openssh = %{version}-%{release}
 Requires: fipscheck-lib%{_isa} >= 1.3.0
+Recommends: crypto-policies
 
 %package clients-ssh1
 Summary: An open source SSH client applications for legacy SSH1 protocol
