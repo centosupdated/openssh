@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 25
+%define openssh_rel 31
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -96,9 +96,6 @@ Patch0: openssh-5.9p1-wIm.patch
 Patch100: openssh-6.6.1p1-coverity.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1872
 Patch101: openssh-6.6p1-fingerprint.patch
-#https://bugzilla.mindrot.org/show_bug.cgi?id=1894
-#https://bugzilla.redhat.com/show_bug.cgi?id=735889
-Patch102: openssh-5.8p1-getaddrinfo.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1889
 Patch103: openssh-5.8p1-packet.patch
 
@@ -107,6 +104,8 @@ Patch200: openssh-6.6p1-audit.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1171248
 # record pfs= field in CRYPTO_SESSION audit event
 Patch201: openssh-6.6.1p1-audit-pfs.patch
+# Do not write to one socket from more processes (#1310684)
+Patch202: openssh-6.6p1-audit-race-condition.patch
 
 # --- pam_ssh-agent ---
 # make it build reusing the openssh sources
@@ -117,6 +116,9 @@ Patch301: pam_ssh_agent_auth-0.9.2-seteuid.patch
 Patch302: pam_ssh_agent_auth-0.9.2-visibility.patch
 # don't use xfree (#1024965)
 Patch303: pam_ssh_agent_auth-0.9.3-no-xfree.patch
+# don't use xfree (#1024965)
+Patch304: pam_ssh_agent_auth-0.9.3-command.patch
+
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1641 (WONTFIX)
 Patch400: openssh-6.6p1-role-mls.patch
 #https://bugzilla.redhat.com/show_bug.cgi?id=781634
@@ -129,8 +131,6 @@ Patch502: openssh-6.6p1-keycat.patch
 
 #http6://bugzilla.mindrot.org/show_bug.cgi?id=1644
 Patch601: openssh-6.6p1-allow-ip-opts.patch
-#http://cvsweb.netbsd.org/cgi-bin/cvsweb.cgi/src/crypto/dist/ssh/Attic/sftp-glob.c.diff?r1=1.13&r2=1.13.12.1&f=h
-Patch603: openssh-5.8p1-glob.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1893
 Patch604: openssh-6.6p1-keyperm.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1925
@@ -152,8 +152,6 @@ Patch702: openssh-5.1p1-askpass-progress.patch
 Patch703: openssh-4.3p2-askpass-grab-info.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=205842
 # drop? Patch704: openssh-5.9p1-edns.patch
-#?
-Patch705: openssh-5.1p1-scp-manpage.patch
 #?
 Patch706: openssh-6.6.1p1-localdomain.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1635 (WONTFIX)
@@ -178,6 +176,8 @@ Patch801: openssh-6.6p1-force_krb.patch
 # add new option GSSAPIEnablek5users and disable using ~/.k5users by default (#1169843)
 # CVE-2014-9278
 Patch802: openssh-6.6p1-GSSAPIEnablek5users.patch
+# Respect k5login_directory option in krk5.conf (#1328243)
+Patch803: openssh-6.6p1-k5login_directory.patch
 Patch900: openssh-6.1p1-gssapi-canohost.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1780
 Patch901: openssh-6.6p1-kuserok.patch
@@ -250,6 +250,24 @@ Patch930: openssh-6.6p1-disable-roaming.patch
 Patch931: openssh-6.6p1-CVE-2016-3115.patch
 # CVE-2016-1908: possible fallback from untrusted X11 forwarding (#1298741)
 Patch932: openssh-6.6p1-fallback-X11-untrusted.patch
+# CVE-2015-8325: privilege escalation via user's PAM environment and UseLogin=yes (#1328012)
+Patch933: openssh-6.6p1-CVE-2015-8325.patch
+# close ControlPersist background process stderr when not in debug mode (#1335540)
+Patch934: openssh-6.6p1-ControlPersist-stderr.patch
+# make s390 use /dev/ crypto devices -- ignore closefrom (#1318760)
+Patch935: openssh-6.6p1-s390-closefrom.patch
+# Default value and proper dump of  AuthenticationMethods (#1237129)
+Patch936: openssh-6.6p1-AuthenticationMethods.patch
+# ssh-copy-id does not work with LogLevel=quiet (#1349556)
+Patch937: openssh-6.6p1-ssh-copy-id-quiet.patch
+# expose more information to PAM (#1312304)
+Patch938: openssh-6.6p1-expose-auth-information.patch
+# Move MAX_DISPLAYS to a configuration option (#1341302)
+Patch939: openssh-6.6p1-x11-max-displays.patch
+# Add a wildcard option to PermitOpen directive (#1344106)
+Patch940: openssh-6.6p1-permitopen-any-host.patch
+# Rework capabilities handling for SELinux confined users (#1357859)
+Patch941: openssh-6.6p1-chroot-capabilities.patch
 
 
 License: BSD
@@ -287,10 +305,12 @@ BuildRequires: libedit-devel ncurses-devel
 %endif
 
 %if %{WITH_SELINUX}
+Conflicts: selinux-policy < 3.13.1-92
 Requires: libselinux >= 1.27.7
 BuildRequires: libselinux-devel >= 1.27.7
 Requires: audit-libs >= 1.0.8
 BuildRequires: audit-libs >= 1.0.8
+BuildRequires: libcap-ng-devel
 %endif
 
 BuildRequires: xauth
@@ -407,7 +427,6 @@ The module is most useful for su and sudo service stacks.
 %endif
 
 %patch101 -p1 -b .fingerprint
-# investigate %patch102 -p1 -b .getaddrinfo
 %patch103 -p1 -b .packet
 
 %if %{pam_ssh_agent}
@@ -416,6 +435,7 @@ pushd pam_ssh_agent_auth-%{pam_ssh_agent_ver}
 %patch301 -p1 -b .psaa-seteuid
 %patch302 -p1 -b .psaa-visibility
 %patch303 -p1 -b .psaa-xfree
+%patch304 -p2 -b .psaa-command
 # Remove duplicate headers
 rm -f $(cat %{SOURCE5})
 popd
@@ -432,7 +452,6 @@ popd
 %patch502 -p1 -b .keycat
 
 %patch601 -p1 -b .ip-opts
-%patch603 -p1 -b .glob
 %patch604 -p1 -b .keyperm
 %patch606 -p1 -b .ipv6man
 %patch607 -p1 -b .sigpipe
@@ -444,7 +463,6 @@ popd
 %patch703 -p1 -b .grab-info
 # investigate - https://bugzilla.redhat.com/show_bug.cgi?id=205842
 # probably not needed anymore %patch704 -p1 -b .edns
-# drop it %patch705 -p1 -b .manpage
 %patch706 -p1 -b .localdomain
 %patch707 -p1 -b .redhat
 %patch708 -p1 -b .entropy
@@ -474,6 +492,7 @@ popd
 %patch918 -p1 -b .log-in-chroot
 %patch919 -p1 -b .mls-labels
 %patch802 -p1 -b .GSSAPIEnablek5users
+%patch803 -p1 -b .k5login
 %patch920 -p1 -b .sshd-t
 %patch921 -p1 -b .sftp-force-mode
 %patch922 -p1 -b .term
@@ -487,9 +506,19 @@ popd
 %patch930 -p1 -b .roaming
 %patch931 -p1 -b .xauth
 %patch932 -p1 -b .untrusted
+%patch933 -p1 -b .uselogin
+%patch934 -p1 -b .stderr
+%patch935 -p1 -b .s390
+%patch936 -p1 -b .auth_meth
+%patch937 -p1 -b .quiet
+%patch938 -p1 -b .expose-auth
+%patch939 -p1 -b .x11max
+%patch940 -p1 -b .permitopen
+%patch941 -p1 -b .chroot-cap
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-fps
+%patch202 -p1 -b .audit-race
 %patch700 -p1 -b .fips
 
 %patch100 -p1 -b .coverity
@@ -697,18 +726,6 @@ getent passwd sshd >/dev/null || \
 %postun server
 %systemd_postun_with_restart sshd.service
 
-%triggerun -n openssh-server -- openssh-server < 5.8p2-12
-/usr/bin/systemd-sysv-convert --save sshd >/dev/null 2>&1 || :
-/bin/systemctl enable sshd.service >/dev/null 2>&1
-/sbin/chkconfig --del sshd >/dev/null 2>&1 || :
-/bin/systemctl try-restart sshd.service >/dev/null 2>&1 || :
-
-%triggerun -n openssh-server -- openssh-server < 5.9p1-22
-/bin/systemctl --no-reload disable sshd-keygen.service >/dev/null 2>&1 || :
-
-%triggerpostun -n openssh-server-sysvinit -- openssh-server < 5.8p2-12
-/sbin/chkconfig --add sshd >/dev/null 2>&1 || :
-
 %files
 %defattr(-,root,root)
 %{!?_licensedir:%global license %%doc}
@@ -811,11 +828,44 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Tue Sep 06 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-31 + 0.9.3-9
+- Do not depend on selinux-policy (#1373297)
+
+* Fri Jul 29 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-30 + 0.9.3-9
+- Drop dependency on libcap-ng for ssh-keycat (#1357859)
+
+* Thu Jul 28 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-29 + 0.9.3-9
+- Rework SELinux context handling with chroot using libcap-ng (#1357859)
+
+* Fri Jul 01 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-28 + 0.9.3-9
+- SFTP force permission collision with umask (#1344614)
+- Make closefrom() ignore FD's to /dev/ devices on s390 (#1318760)
+- Create a default value for AuthenticationMethods any (#1237129)
+- Fix ssh-copy-id with LogLevel=quiet (#1349556)
+- Expose more information to PAM (#1312304)
+- Move MAX_DISPLAYS to a configuration option (#1341302)
+- Add a wildcard option to PermitOpen directive (host) (#1344106)
+
+* Tue May 31 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-27 + 0.9.3-9
+- Coverity and RPMDiff build issues (#1334326)
+- CVE-2015-8325: privilege escalation via user's PAM environment and UseLogin=yes (#1329191)
+- Check for real location of .k5login file (#1328243)
+- close ControlPersist background process stderr (#1335540)
+
+* Fri Apr 01 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-26 + 0.9.3-9
+- Drop glob patch for sftp client preventing listing many files (#1310303)
+- Fix race condition between audit messages from different processes (#1310684)
+- Make systemd service forking to properly report state (#1291172)
+- Get rid of rpm triggers for openssh-5.x (#1312013)
+- Generate the host keys when the key files are empty (#1266043)
+- pam_ssh_agent_auth: authorized_keys_command option (#1317858)
+- Don't use MD5 digest from pam_ssh_agent_auth in FIPS mode (#1317952)
+
 * Wed Mar 16 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-25 + 0.9.3-9
 - CVE-2016-1908: possible fallback from untrusted to trusted X11 forwarding (#1298741)
 
 * Tue Mar 15 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-24 + 0.9.3-9
-- CVE-2016-3115: missing sanitisation of input for X11 forwarding (#1317818)
+- CVE-2016-3115: missing sanitisation of input for X11 forwarding (#1317819)
 
 * Wed Jan 13 2016 Jakub Jelen <jjelen@redhat.com> 6.6.1p1-23 + 0.9.3-9
 - Disable undocumented feauture Roaming for good (#1298218)
