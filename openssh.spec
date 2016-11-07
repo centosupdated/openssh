@@ -805,6 +805,8 @@ getent passwd sshd >/dev/null || \
 %changelog
 * Thu Oct 27 2016 Jakub Jelen <jjelen@redhat.com> - 7.3p1-5 + 0.10.2-4
 - Build against OpenSSL 1.1.0 with compat changes
+- Recommend crypto-policies
+- Fix chroot dropping capabilities (#1386755)
 
 * Thu Sep 29 2016 Jakub Jelen <jjelen@redhat.com> - 7.3p1-4 + 0.10.2-4
 - Fix NULL dereference (#1380297)
