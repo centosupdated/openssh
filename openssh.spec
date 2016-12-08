@@ -225,6 +225,8 @@ Patch940: openssh-7.2p2-expose-pam.patch
 Patch942: openssh-7.2p2-chroot-capabilities.patch
 # Null dereference in newkeys code (#1380297)
 Patch943: openssh-7.3p1-null-deref.patch
+# Move MAX_DISPLAYS to a configuration option (#1341302)
+Patch944: openssh-7.3p1-x11-max-displays.patch
 
 
 License: BSD
@@ -458,6 +460,7 @@ popd
 %patch940 -p1 -b .expose-pam
 %patch942 -p1 -b .chroot-cap
 %patch943 -p1 -b .deref
+%patch944 -p1 -b .x11max
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
