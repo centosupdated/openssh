@@ -65,10 +65,10 @@
 %endif
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
-%global openssh_ver 7.3p1
-%global openssh_rel 7
+%global openssh_ver 7.4p1
+%global openssh_rel 1
 %global pam_ssh_agent_ver 0.10.2
-%global pam_ssh_agent_rel 4
+%global pam_ssh_agent_rel 5
 
 Summary: An open source implementation of SSH protocol versions 1 and 2
 Name: openssh
@@ -223,10 +223,10 @@ Patch939: openssh-7.2p2-s390-closefrom.patch
 Patch940: openssh-7.2p2-expose-pam.patch
 # Rework SELinux context handling with chroot (#1357860)
 Patch942: openssh-7.2p2-chroot-capabilities.patch
-# Null dereference in newkeys code (#1380297)
-Patch943: openssh-7.3p1-null-deref.patch
 # Move MAX_DISPLAYS to a configuration option (#1341302)
 Patch944: openssh-7.3p1-x11-max-displays.patch
+# Temporary workaround for upstream (#2641)
+Patch945: openssh-7.4p1-daemon.patch
 
 
 License: BSD
@@ -459,8 +459,8 @@ popd
 %patch939 -p1 -b .s390-dev
 %patch940 -p1 -b .expose-pam
 %patch942 -p1 -b .chroot-cap
-%patch943 -p1 -b .deref
 %patch944 -p1 -b .x11max
+%patch945 -p1 -b .daemon
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
