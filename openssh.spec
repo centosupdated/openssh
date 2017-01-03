@@ -809,6 +809,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Tue Jan 03 2017 Jakub Jelen <jjelen@redhat.com> - 7.4p1-1 + 0.10.2-5
+- New upstream release (#1406204)
+- Cache supported OIDs for GSSAPI key exchange (#1395288)
+- Fix typo causing heap corruption (use-after-free) (#1409433)
+- Prevent hangs with long MOTD
+
 * Thu Dec 08 2016 Jakub Jelen <jjelen@redhat.com> - 7.3p1-7 + 0.10.2-4
 - Properly deserialize received RSA certificates in ssh-agent (#1402029)
 - Move MAX_DISPLAYS to a configuration option
