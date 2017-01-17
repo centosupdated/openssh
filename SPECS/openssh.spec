@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 31
+%define openssh_rel 33
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -828,6 +828,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Mon Dec 19 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-33 + 0.9.3-9
+- Restore login with large MOTD (#1404018)
+
+* Tue Nov 29 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-32 + 0.9.3-9
+- Restore funcionality of chrooted envirotments (#1398569)
+
 * Tue Sep 06 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-31 + 0.9.3-9
 - Do not depend on selinux-policy (#1373297)
 
