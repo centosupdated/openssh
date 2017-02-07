@@ -1689,9 +1689,9 @@ diff -up openssh-7.4p1/openbsd-compat/openssl-compat.c.openssl openssh-7.4p1/ope
  }
  #endif
  
-diff -up openssh-7.4p1/pam_ssh_agent_auth-0.10.2/configure.ac.openssl openssh-7.4p1/pam_ssh_agent_auth-0.10.2/configure.ac
---- openssh-7.4p1/pam_ssh_agent_auth-0.10.2/configure.ac.openssl	2014-03-31 19:35:17.000000000 +0200
-+++ openssh-7.4p1/pam_ssh_agent_auth-0.10.2/configure.ac	2016-12-23 17:47:36.433817753 +0100
+diff -up openssh-7.4p1/pam_ssh_agent_auth-0.10.3/configure.ac.openssl openssh-7.4p1/pam_ssh_agent_auth-0.10.3/configure.ac
+--- openssh-7.4p1/pam_ssh_agent_auth-0.10.3/configure.ac.openssl	2014-03-31 19:35:17.000000000 +0200
++++ openssh-7.4p1/pam_ssh_agent_auth-0.10.3/configure.ac	2016-12-23 17:47:36.433817753 +0100
 @@ -1829,6 +1829,7 @@ AC_RUN_IFELSE(
  	[AC_LANG_SOURCE([[
  #include <string.h>

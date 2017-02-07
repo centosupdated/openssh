@@ -66,9 +66,9 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 7.4p1
-%global openssh_rel 2
-%global pam_ssh_agent_ver 0.10.2
-%global pam_ssh_agent_rel 5
+%global openssh_rel 3
+%global pam_ssh_agent_ver 0.10.3
+%global pam_ssh_agent_rel 1
 
 Summary: An open source implementation of SSH protocol versions 1 and 2
 Name: openssh
