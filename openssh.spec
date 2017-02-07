@@ -115,7 +115,8 @@ Patch201: openssh-7.1p2-audit-race-condition.patch
 # make it build reusing the openssh sources
 Patch300: pam_ssh_agent_auth-0.9.3-build.patch
 # check return value of seteuid()
-Patch301: pam_ssh_agent_auth-0.9.2-seteuid.patch
+# https://sourceforge.net/p/pamsshagentauth/bugs/23/
+Patch301: pam_ssh_agent_auth-0.10.3-seteuid.patch
 # explicitly make pam callbacks visible
 Patch302: pam_ssh_agent_auth-0.9.2-visibility.patch
 # update to current version of agent structure
@@ -403,7 +404,7 @@ The module is most useful for su and sudo service stacks.
 %if %{pam_ssh_agent}
 pushd pam_ssh_agent_auth-%{pam_ssh_agent_ver}
 %patch300 -p2 -b .psaa-build
-%patch301 -p1 -b .psaa-seteuid
+%patch301 -p2 -b .psaa-seteuid
 %patch302 -p2 -b .psaa-visibility
 %patch306 -p2 -b .psaa-compat
 %patch305 -p2 -b .psaa-agent
