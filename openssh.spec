@@ -230,6 +230,8 @@ Patch944: openssh-7.3p1-x11-max-displays.patch
 Patch945: openssh-7.4p1-daemon.patch
 # Whitelist /usr/lib*/ as planed upstream to prevent breakage
 Patch946: openssh-7.4p1-pkcs11-whitelist.patch
+# Correct reporting errors from included files (#1408558)
+Patch947: openssh-7.4p1-include-errors.patch
 
 
 License: BSD
@@ -465,6 +467,7 @@ popd
 %patch944 -p1 -b .x11max
 %patch945 -p1 -b .daemon
 %patch946 -p1 -b .pkcs11-whitelist
+%patch947 -p1 -b .include-errors
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
