@@ -811,6 +811,11 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Mon Feb 20 2017 Jakub Jelen <jjelen@redhat.com> - 7.4p1-3 + 0.10.3-1
+- Properly report errors from included files (#1408558)
+- New pam_ssh_agent_auth 0.10.3 release
+- Switch to SD_NOTIFY to make systemd happy
+
 * Mon Feb 06 2017 Jakub Jelen <jjelen@redhat.com> - 7.4p1-2 + 0.10.2-5
 - Fix ssh-agent cert signing error (#1416584)
 - Fix wrong path to crypto policies
