@@ -25,7 +25,7 @@ diff -up openssh-7.1p2/pam_ssh_agent_auth-0.10.2/iterate_ssh_agent_keys.c.psaa-a
  #include <stdio.h>
  #include <openssl/evp.h>
  #include "ssh2.h"
-@@ -285,36 +286,43 @@ pamsshagentauth_find_authorized_keys(con
+@@ -285,36 +286,44 @@ pamsshagentauth_find_authorized_keys(con
  {
      Buffer session_id2 = { 0 };
      Identity *id;
@@ -35,7 +35,8 @@ diff -up openssh-7.1p2/pam_ssh_agent_auth-0.10.2/iterate_ssh_agent_keys.c.psaa-a
      uint8_t retval = 0;
      uid_t uid = getpwnam(ruser)->pw_uid;
 +    struct ssh_identitylist *idlist;
-+    int r, i;
++    int r;
++    unsigned int i;
  
      OpenSSL_add_all_digests();
      pamsshagentauth_session_id2_gen(&session_id2, user, ruser, servicename);
