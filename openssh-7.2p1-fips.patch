@@ -382,13 +382,13 @@ diff -up openssh-7.4p1/sandbox-seccomp-filter.c.fips openssh-7.4p1/sandbox-secco
 +++ openssh-7.4p1/sandbox-seccomp-filter.c	2016-12-23 16:37:49.300741586 +0100
 @@ -118,6 +118,9 @@ static const struct sock_filter preauth_
  #ifdef __NR_open
- 	SC_DENY(open, EACCES),
+ 	SC_DENY(__NR_open, EACCES),
  #endif
 +#ifdef __NR_socket
-+	SC_DENY(socket, EACCES),
++	SC_DENY(__NR_socket, EACCES),
 +#endif
  #ifdef __NR_openat
- 	SC_DENY(openat, EACCES),
+ 	SC_DENY(__NR_openat, EACCES),
  #endif
 diff -up openssh-7.4p1/servconf.c.fips openssh-7.4p1/servconf.c
 --- openssh-7.4p1/servconf.c.fips	2016-12-23 16:37:49.285741579 +0100
