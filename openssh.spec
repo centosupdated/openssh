@@ -228,8 +228,8 @@ Patch942: openssh-7.2p2-chroot-capabilities.patch
 Patch944: openssh-7.3p1-x11-max-displays.patch
 # Help systemd to track the running service
 Patch948: openssh-7.4p1-systemd.patch
-# Fix typo in sandbox code
-Patch949: openssh-7.5p1-sandbox-typo.patch
+# Fix typo in sandbox code; missing header for s390
+Patch949: openssh-7.5p1-sandbox.patch
 
 
 License: BSD
