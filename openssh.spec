@@ -228,6 +228,8 @@ Patch942: openssh-7.2p2-chroot-capabilities.patch
 Patch944: openssh-7.3p1-x11-max-displays.patch
 # Help systemd to track the running service
 Patch948: openssh-7.4p1-systemd.patch
+# Fix typo in sandbox code
+Patch949: openssh-7.5p1-sandbox-typo.patch
 
 
 License: BSD
@@ -463,6 +465,7 @@ popd
 %patch942 -p1 -b .chroot-cap
 %patch944 -p1 -b .x11max
 %patch948 -p1 -b .systemd
+%patch949 -p1 -b .sandbox
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
