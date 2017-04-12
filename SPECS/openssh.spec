@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 6.6.1p1
-%define openssh_rel 33
+%define openssh_rel 35
 %define pam_ssh_agent_ver 0.9.3
 %define pam_ssh_agent_rel 9
 
@@ -268,6 +268,8 @@ Patch939: openssh-6.6p1-x11-max-displays.patch
 Patch940: openssh-6.6p1-permitopen-any-host.patch
 # Rework capabilities handling for SELinux confined users (#1357859)
 Patch941: openssh-6.6p1-chroot-capabilities.patch
+# Add systemd stuff so it can track running service (#1381997)
+Patch942: openssh-6.6p1-systemd.patch
 
 
 License: BSD
@@ -295,6 +297,7 @@ BuildRequires: tcp_wrappers-devel
 BuildRequires: fipscheck-devel >= 1.3.0
 BuildRequires: openssl-devel >= 0.9.8j
 BuildRequires: perl-podlators
+BuildRequires: systemd-devel
 
 %if %{kerberos5}
 BuildRequires: krb5-devel
@@ -515,6 +518,7 @@ popd
 %patch939 -p1 -b .x11max
 %patch940 -p1 -b .permitopen
 %patch941 -p1 -b .chroot-cap
+%patch942 -p1 -b .patch
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-fps
@@ -581,6 +585,7 @@ fi
 	--without-zlib-version-check \
 	--with-ssl-engine \
 	--with-ipaddr-display \
+	--with-systemd \
 %if %{ldap}
 	--with-ldap \
 %endif
@@ -828,6 +833,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Mar 01 2017 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-35 + 0.9.3-9
+- Do not send SD_NOTIFY from forked childern (#1381997)
+
+* Fri Feb 24 2017 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-34 + 0.9.3-9
+- Add SD_NOTIFY code to help systemd to track running service (#1381997)
+
 * Mon Dec 19 2016 Jakub Jelen <jjelen@redhat.com> - 6.6.1p1-33 + 0.9.3-9
 - Restore login with large MOTD (#1404018)
 
