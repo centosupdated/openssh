@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 7.5p1
-%global openssh_rel 2
+%global openssh_rel 3
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 2
 
@@ -804,6 +804,10 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Fri Jun 30 2017 Jakub Jelen <jjelen@redhat.com> - 7.5p1-2 + 0.10.3-2
+- Sync downstream patches with RHEL (FIPS)
+- Resolve potential issues with OpenSSL 1.1.0 patch
+
 * Wed Mar 22 2017 Jakub Jelen <jjelen@redhat.com> - 7.5p1-2 + 0.10.3-2
 - Fix various after-release typos including failed build in s390x (#1434341)
 - Revert chroot magic with SELinux
