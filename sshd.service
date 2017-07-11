@@ -7,8 +7,9 @@ Wants=sshd-keygen.target
 [Service]
 Type=notify
 EnvironmentFile=-/etc/sysconfig/sshd
-ExecStart=/usr/sbin/sshd -D $OPTIONS
-ExecReload=/bin/kill -HUP $MAINPID
+ExecStartPre=/usr/libexec/openssh/sshd-pre
+ExecStart=/usr/sbin/sshd -D $OPTIONS -f /run/openssh/sshd_config
+ExecReload=/usr/libexec/openssh/sshd-pre reload $MAINPID
 KillMode=process
 Restart=on-failure
 RestartSec=42s
