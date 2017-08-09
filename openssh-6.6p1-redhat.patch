@@ -1,6 +1,6 @@
-diff -up openssh-7.5p1/ssh_config.redhat openssh-7.5p1/ssh_config
---- openssh-7.5p1/ssh_config.redhat	2017-03-20 03:39:27.000000000 +0100
-+++ openssh-7.5p1/ssh_config	2017-07-11 13:05:42.728031520 +0200
+diff -up openssh-7.4p1/ssh_config.redhat openssh-7.4p1/ssh_config
+--- openssh-7.4p1/ssh_config.redhat	2016-12-19 05:59:41.000000000 +0100
++++ openssh-7.4p1/ssh_config	2016-12-23 13:32:00.045220402 +0100
 @@ -48,3 +48,7 @@
  #   VisualHostKey no
  #   ProxyCommand ssh -q -W %h:%p gateway.example.com
@@ -9,9 +9,9 @@ diff -up openssh-7.5p1/ssh_config.redhat openssh-7.5p1/ssh_config
 +# To modify the system-wide ssh configuration, create a  *.conf  file under
 +#  /etc/ssh/ssh_config.d/  which will be automatically included below
 +Include /etc/ssh/ssh_config.d/*.conf
-diff -up openssh-7.5p1/ssh_config_redhat.redhat openssh-7.5p1/ssh_config_redhat
---- openssh-7.5p1/ssh_config_redhat.redhat	2017-07-11 13:05:42.728031520 +0200
-+++ openssh-7.5p1/ssh_config_redhat	2017-07-11 13:05:42.728031520 +0200
+diff -up openssh-7.4p1/ssh_config_redhat.redhat openssh-7.4p1/ssh_config_redhat
+--- openssh-7.4p1/ssh_config_redhat.redhat	2016-12-23 13:32:00.045220402 +0100
++++ openssh-7.4p1/ssh_config_redhat	2016-12-23 13:32:00.045220402 +0100
 @@ -0,0 +1,20 @@
 +# Follow system-wide Crypto Policy, if defined:
 +Include /etc/crypto-policies/back-ends/openssh.config
@@ -33,10 +33,10 @@ diff -up openssh-7.5p1/ssh_config_redhat.redhat openssh-7.5p1/ssh_config_redhat
 +	SendEnv LC_PAPER LC_NAME LC_ADDRESS LC_TELEPHONE LC_MEASUREMENT
 +	SendEnv LC_IDENTIFICATION LC_ALL LANGUAGE
 +	SendEnv XMODIFIERS
-diff -up openssh-7.5p1/sshd_config.0.redhat openssh-7.5p1/sshd_config.0
---- openssh-7.5p1/sshd_config.0.redhat	2017-03-20 10:52:56.000000000 +0100
-+++ openssh-7.5p1/sshd_config.0	2017-07-11 13:05:42.728031520 +0200
-@@ -850,9 +850,9 @@ DESCRIPTION
+diff -up openssh-7.4p1/sshd_config.0.redhat openssh-7.4p1/sshd_config.0
+--- openssh-7.4p1/sshd_config.0.redhat	2016-12-19 06:21:22.000000000 +0100
++++ openssh-7.4p1/sshd_config.0	2016-12-23 13:32:00.045220402 +0100
+@@ -837,9 +837,9 @@ DESCRIPTION
  
       SyslogFacility
               Gives the facility code that is used when logging messages from
@@ -49,10 +49,10 @@ diff -up openssh-7.5p1/sshd_config.0.redhat openssh-7.5p1/sshd_config.0
  
       TCPKeepAlive
               Specifies whether the system should send TCP keepalive messages
-diff -up openssh-7.5p1/sshd_config.5.redhat openssh-7.5p1/sshd_config.5
---- openssh-7.5p1/sshd_config.5.redhat	2017-03-20 03:39:27.000000000 +0100
-+++ openssh-7.5p1/sshd_config.5	2017-07-11 13:05:42.728031520 +0200
-@@ -1413,7 +1413,7 @@ By default no subsystems are defined.
+diff -up openssh-7.4p1/sshd_config.5.redhat openssh-7.4p1/sshd_config.5
+--- openssh-7.4p1/sshd_config.5.redhat	2016-12-19 05:59:41.000000000 +0100
++++ openssh-7.4p1/sshd_config.5	2016-12-23 13:32:00.046220403 +0100
+@@ -1393,7 +1393,7 @@ By default no subsystems are defined.
  .It Cm SyslogFacility
  Gives the facility code that is used when logging messages from
  .Xr sshd 8 .
@@ -61,10 +61,10 @@ diff -up openssh-7.5p1/sshd_config.5.redhat openssh-7.5p1/sshd_config.5
  LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCAL7.
  The default is AUTH.
  .It Cm TCPKeepAlive
-diff -up openssh-7.5p1/sshd_config.redhat openssh-7.5p1/sshd_config
---- openssh-7.5p1/sshd_config.redhat	2017-03-20 03:39:27.000000000 +0100
-+++ openssh-7.5p1/sshd_config	2017-07-11 13:10:44.967594004 +0200
-@@ -10,21 +10,32 @@
+diff -up openssh-7.4p1/sshd_config.redhat openssh-7.4p1/sshd_config
+--- openssh-7.4p1/sshd_config.redhat	2016-12-19 05:59:41.000000000 +0100
++++ openssh-7.4p1/sshd_config	2016-12-23 13:33:05.386233133 +0100
+@@ -10,21 +10,26 @@
  # possible, but leave them commented.  Uncommented options override the
  # default value.
  
@@ -88,19 +88,13 @@ diff -up openssh-7.5p1/sshd_config.redhat openssh-7.5p1/sshd_config
  # Ciphers and keying
  #RekeyLimit default none
  
-+# System-wide Crypto policies:
-+# The following macro will get expanded to the system-wide crypto policy
-+# defaults. For more information, see manual page for update-crypto-policies(8).
-+# To manually overwrite options defined here, write them BEFORE this block
-+#{INCLUDE_CRYPTO_POLICY}#
-+
  # Logging
  #SyslogFacility AUTH
 +SyslogFacility AUTHPRIV
  #LogLevel INFO
  
  # Authentication:
-@@ -57,9 +68,11 @@ AuthorizedKeysFile	.ssh/authorized_keys
+@@ -57,9 +62,11 @@ AuthorizedKeysFile	.ssh/authorized_keys
  # To disable tunneled clear text passwords, change to no here!
  #PasswordAuthentication yes
  #PermitEmptyPasswords no
@@ -112,7 +106,7 @@ diff -up openssh-7.5p1/sshd_config.redhat openssh-7.5p1/sshd_config
  
  # Kerberos options
  #KerberosAuthentication no
-@@ -68,8 +81,8 @@ AuthorizedKeysFile	.ssh/authorized_keys
+@@ -68,8 +75,8 @@ AuthorizedKeysFile	.ssh/authorized_keys
  #KerberosGetAFSToken no
  
  # GSSAPI options
@@ -123,7 +117,7 @@ diff -up openssh-7.5p1/sshd_config.redhat openssh-7.5p1/sshd_config
  
  # Set this to 'yes' to enable PAM authentication, account processing,
  # and session processing. If this is enabled, PAM authentication will
-@@ -80,12 +93,12 @@ AuthorizedKeysFile	.ssh/authorized_keys
+@@ -80,12 +87,12 @@ AuthorizedKeysFile	.ssh/authorized_keys
  # If you just want the PAM account and session checks to run without
  # PAM authentication, then enable this but set PasswordAuthentication
  # and ChallengeResponseAuthentication to 'no'.
@@ -138,7 +132,7 @@ diff -up openssh-7.5p1/sshd_config.redhat openssh-7.5p1/sshd_config
  #X11DisplayOffset 10
  #X11UseLocalhost yes
  #PermitTTY yes
-@@ -107,6 +120,12 @@ AuthorizedKeysFile	.ssh/authorized_keys
+@@ -108,6 +115,12 @@ AuthorizedKeysFile	.ssh/authorized_keys
  # no default banner path
  #Banner none
  

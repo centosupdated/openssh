@@ -6,6 +6,5 @@ After=sshd-keygen.target
 
 [Service]
 EnvironmentFile=-/etc/sysconfig/sshd
-ExecStartPre=/usr/libexec/openssh/sshd-pre
-ExecStart=-/usr/sbin/sshd -i $OPTIONS -f /run/openssh/sshd_config
+ExecStart=-/usr/sbin/sshd -i $OPTIONS
 StandardInput=socket
