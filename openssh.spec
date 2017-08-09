@@ -70,7 +70,7 @@
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 2
 
-Summary: An open source implementation of SSH protocol versions 1 and 2
+Summary: An open source implementation of SSH protocol version 2
 Name: openssh
 Version: %{openssh_ver}
 Release: %{openssh_rel}%{?dist}%{?rescue_rel}
