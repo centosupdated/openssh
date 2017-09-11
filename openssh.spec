@@ -185,6 +185,8 @@ Patch803: openssh-7.1p1-gssapi-documentation.patch
 Patch804: openssh-6.3p1-krb5-use-default_ccache_name.patch
 # Respect k5login_directory option in krk5.conf (#1328243)
 Patch805: openssh-7.2p2-k5login_directory.patch
+# Do not export KRBCCNAME if the default path is used (#1199363)
+Patch806: openssh-7.5p1-gss-environment.patch
 
 Patch900: openssh-6.1p1-gssapi-canohost.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1780
@@ -428,6 +430,7 @@ popd
 %patch803 -p1 -b .gss-docs
 %patch804 -p1 -b .ccache_name
 %patch805 -p1 -b .k5login
+%patch806 -p1 -b .gss-env
 # 
 %patch900 -p1 -b .canohost
 %patch901 -p1 -b .kuserok
