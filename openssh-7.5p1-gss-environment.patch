@@ -62,8 +62,8 @@ index 954a0dd..0819483 100644
  	char		*krb5_ccname;
 +	int		 krb5_set_env;
  #endif
- 	Buffer		*loginmsg;
- 	void		*methoddata;
+ 	struct sshbuf	*loginmsg;
+ 
 @@ -220,7 +221,7 @@ int	 sys_auth_passwd(Authctxt *, const char *);
  
  #if defined(KRB5) && !defined(HEIMDAL)
@@ -240,9 +240,9 @@ index 6f2b0ac..73ef2c2 100644
  void ssh_gssapi_cleanup_creds(void);
 -void ssh_gssapi_storecreds(void);
 +int ssh_gssapi_storecreds(void);
+ const char *ssh_gssapi_displayname(void);
  
  char *ssh_gssapi_server_mechanisms(void);
- int ssh_gssapi_oid_table_ok();
 diff --git a/sshd.c b/sshd.c
 index ce2e374..3c4e13e 100644
 --- a/sshd.c
