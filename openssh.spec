@@ -765,6 +765,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Thu Oct 19 2017 Jakub Jelen <jjelen@redhat.com> - 7.6p1-1 + 0.10.3-3
+- New upstream release OpenSSH 7.6
+- Addressing review remarks for OpenSSL 1.1.0 patch
+- Fix PermitOpen bug in OpenSSH 7.6
+- Drop support for ExposeAuthenticationMethods option
+
 * Mon Sep 11 2017 Jakub Jelen <jjelen@redhat.com> - 7.5p1-6 + 0.10.3-2
 - Do not export KRBCCNAME if the default path is used (#1199363)
 - Add enablement for openssl-ibmca and openssl-ibmpkcs11 (#1477636)
