@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 7.6p1
-%global openssh_rel 4
+%global openssh_rel 5
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 3
 
@@ -759,6 +759,10 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Jan 17 2018 Jakub Jelen <jjelen@redhat.com> - 7.6p1-5 + 0.10.3-3
+- Drop support for TCP wrappers (#1530163)
+- Do not pass hostnames to audit -- UseDNS is usually disabled (#1534577)
+
 * Thu Dec 14 2017 Jakub Jelen <jjelen@redhat.com> - 7.6p1-4 + 0.10.3-3
 - Whitelist gettid() syscall in seccomp filter (#1524392)
 
