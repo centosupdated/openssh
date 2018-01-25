@@ -73,7 +73,7 @@
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
 Version: %{openssh_ver}
-Release: %{openssh_rel}.1%{?dist}%{?rescue_rel}.1
+Release: %{openssh_rel}.2%{?dist}%{?rescue_rel}
 URL: http://www.openssh.com/portable.html
 #URL1: http://pamsshagentauth.sourceforge.net
 Source0: ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -759,6 +759,9 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Thu Jan 25 2018 Florian Weimer <fweimer@redhat.com> - 7.6p1-5.2
+- Rebuild to work around gcc bug leading to sshd miscompilation (#1538648)
+
 * Sat Jan 20 2018 Björn Esser <besser82@fedoraproject.org> - 7.6p1-5.1.1
 - Rebuilt for switch to libxcrypt
 
