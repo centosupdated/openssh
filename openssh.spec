@@ -234,7 +234,6 @@ Patch951: openssh-7.6p1-permitopen-bug.patch
 
 License: BSD
 Group: Applications/Internet
-BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Requires: /sbin/nologin
 Obsoletes: openssh-clients-fips, openssh-server-fips
 Obsoletes: openssh-server-sysvinit
