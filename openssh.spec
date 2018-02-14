@@ -640,9 +640,6 @@ pushd pam_ssh_agent_auth-%{pam_ssh_agent_ver}
 make install DESTDIR=$RPM_BUILD_ROOT
 popd
 %endif
-%clean
-rm -rf $RPM_BUILD_ROOT
-
 %pre
 getent group ssh_keys >/dev/null || groupadd -r ssh_keys || :
 
