@@ -2563,23 +2563,36 @@ diff -up openssh/ssh-pkcs11.c.openssl openssh/ssh-pkcs11.c
 +				if (RSA_set0_key(rsa, rsa_n, rsa_e, NULL) == 0)
 +					error("RSA_set0_key failed");
  			}
- 		} else {
- 			cp = attribs[2].pValue;
-@@ -525,16 +538,18 @@ pkcs11_fetch_keys_filter(struct pkcs11_p
- 			    == NULL) {
- 				error("d2i_X509 failed");
- 			} else if ((evp = X509_get_pubkey(x509)) == NULL ||
--			    evp->type != EVP_PKEY_RSA ||
--			    evp->pkey.rsa == NULL) {
-+			    EVP_PKEY_id(evp) != EVP_PKEY_RSA ||
-+			    EVP_PKEY_get0_RSA(evp) == NULL) {
- 				debug("X509_get_pubkey failed or no rsa");
--			} else if ((rsa = RSAPublicKey_dup(evp->pkey.rsa))
-+			} else if ((rsa = RSAPublicKey_dup(EVP_PKEY_get0_RSA(evp)))
- 			    == NULL) {
- 				error("RSAPublicKey_dup");
- 			}
- 			X509_free(x509);
+ #ifdef ENABLE_PKCS11_ECDSA
+ 		} else if (attribs[2].type == CKA_EC_PARAMS ) {
+@@ -920,19 +936,19 @@ pkcs11_fetch_keys_filter(struct pkcs11_p
+ 			} else if ((evp = X509_get_pubkey(x509)) == NULL) {
+ 				debug("X509_get_pubkey failed");
+ 			} else {
+-				switch (evp->type) {
++				switch (EVP_PKEY_id(evp)) {
+ 				case EVP_PKEY_RSA:
+-					if (evp->pkey.rsa == NULL)
++					if (EVP_PKEY_get0_RSA(evp) == NULL)
+ 						debug("Missing RSA key");
+-					else if ((rsa = RSAPublicKey_dup(
+-					    evp->pkey.rsa)) == NULL)
++					else if ((rsa = RSAPublicKey_dup(
++					    EVP_PKEY_get0_RSA(evp))) == NULL)
+ 						error("RSAPublicKey_dup failed");
+ 					break;
+ 				case EVP_PKEY_EC:
+-					if (evp->pkey.ecdsa == NULL)
++					if (EVP_PKEY_get0_EC_KEY(evp) == NULL)
+ 						debug("Missing ECDSA key");
+-					else if ((ecdsa = EC_KEY_dup(
+-					    evp->pkey.ecdsa)) == NULL)
++					else if ((ecdsa = EC_KEY_dup(
++					    EVP_PKEY_get0_EC_KEY(evp))) == NULL)
+ 						error("EC_KEY_dup failed");
+ 					break;
+ 				default:
+@@ -538,7 +551,9 @@ pkcs11_fetch_keys_filter(struct pkcs11_p
  		}
  		key = NULL;
  		if (rsa || ecdsa) {
