@@ -291,6 +291,7 @@ Requires: openssh = %{version}-%{release}
 Requires(pre): /usr/sbin/useradd
 Requires: pam >= 1.0.1-3
 Requires: fipscheck-lib%{_isa} >= 1.3.0
+Recommends: crypto-policies
 %{?systemd_requires}
 
 %if %{ldap}
