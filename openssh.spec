@@ -226,6 +226,10 @@ Patch948: openssh-7.4p1-systemd.patch
 Patch949: openssh-7.6p1-cleanup-selinux.patch
 # Sandbox adjustments for s390 and audit
 Patch950: openssh-7.5p1-sandbox.patch
+# PKCS#11 URIs (upstream #2817, 2nd iteration)
+Patch951: openssh-7.6p1-pkcs11-uri.patch
+# PKCS#11 ECDSA keys (upstream #2474, 8th iteration)
+Patch952: openssh-7.6p1-pkcs11-ecdsa.patch
 
 
 License: BSD
@@ -449,6 +453,8 @@ popd
 %patch807 -p1 -b .gsskex-ec
 %patch949 -p1 -b .refactor
 %patch950 -p1 -b .sandbox
+%patch951 -p1 -b .pkcs11-uri
+%patch952 -p1 -b .pkcs11-ecdsa
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
