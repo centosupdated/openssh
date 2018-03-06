@@ -5,7 +5,7 @@ Wants=sshd-keygen.target
 After=sshd-keygen.target
 
 [Service]
-EnvironmentFile=-/etc/crypto-policies/back-ends/openssh-server.config
+EnvironmentFile=-/etc/crypto-policies/back-ends/opensshserver.config
 EnvironmentFile=-/etc/sysconfig/sshd
 ExecStart=-/usr/sbin/sshd -i $OPTIONS $CRYPTO_POLICY
 StandardInput=socket
