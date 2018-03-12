@@ -42,7 +42,7 @@ clean:
 	rm -f *~ $(BUILT_FILES)
 
 
-include /usr/share/rhts/lib/rhts-make.include
+-include /usr/share/rhts/lib/rhts-make.include
 
 $(METADATA): Makefile
 	@echo "Owner:           Stanislav Zidek <szidek@redhat.com>" > $(METADATA)
