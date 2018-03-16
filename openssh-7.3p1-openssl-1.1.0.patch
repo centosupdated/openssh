@@ -2498,9 +2498,9 @@ diff -up openssh/ssh-pkcs11.c.openssl openssh/ssh-pkcs11.c
  	int			(*orig_finish)(RSA *rsa);
 -	RSA_METHOD		rsa_method;
 +	RSA_METHOD		*rsa_method;
-	char			*label;
  	char			*keyid;
  	int			keyid_len;
+	char			*label;
 @@ -183,6 +183,7 @@ pkcs11_rsa_finish(RSA *rsa)
  			pkcs11_provider_unref(k11->provider);
  		free(k11->keyid);
@@ -2544,8 +2544,8 @@ diff -up openssh/ssh-pkcs11.c.openssl openssh/ssh-pkcs11.c
  	CK_FUNCTION_LIST	*f;
 +	const BIGNUM		*n, *e;
  
- 	f = p->function_list;
- 	session = p->slotinfo[slotidx].session;
+ 	f = p->module->function_list;
+ 	session = p->module->slotinfo[slotidx].session;
 @@ -512,10 +521,16 @@ pkcs11_fetch_keys_filter(struct pkcs11_p
  			if ((rsa = RSA_new()) == NULL) {
  				error("RSA_new failed");
