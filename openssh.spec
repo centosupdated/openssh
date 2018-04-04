@@ -761,6 +761,11 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Apr 04 2018 Jakub Jelen <jjelen@redhat.com> - 7.7p1-1 + 0.10.3-4
+- New upstream release (#1563223)
+- Add support for ECDSA keys in PKCS#11 (#1354510)
+- Add support for PKCS#11 URIs
+
 * Tue Mar 06 2018 Jakub Jelen <jjelen@redhat.com> - 7.6p1-7 + 0.10.3-3
 - Require crypto-policies version and new path
 - Remove bogus NSS linking
