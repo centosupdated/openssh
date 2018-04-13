@@ -230,6 +230,8 @@ Patch950: openssh-7.5p1-sandbox.patch
 Patch951: openssh-7.6p1-pkcs11-uri.patch
 # PKCS#11 ECDSA keys (upstream #2474, 8th iteration)
 Patch952: openssh-7.6p1-pkcs11-ecdsa.patch
+# Opening tun devices fails + other regressions in OpenSSH v7.7 (#2855, #1567775)
+Patch953: openssh-7.7p1-tun-devices.patch
 
 
 License: BSD
@@ -457,6 +459,7 @@ popd
 %patch950 -p1 -b .sandbox
 %patch951 -p1 -b .pkcs11-uri
 %patch952 -p1 -b .pkcs11-ecdsa
+%patch953 -p1 -b .tun-devices
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
