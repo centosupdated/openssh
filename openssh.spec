@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 7.7p1
-%global openssh_rel 2
+%global openssh_rel 3
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 4
 
@@ -764,6 +764,9 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Mon Apr 16 2018 Jakub Jelen <jjelen@redhat.com> - 7.7p1-3 + 0.10.3-4
+- Fix tun devices and other issues fixed after release upstream (#1567775)
+
 * Thu Apr 12 2018 Jakub Jelen <jjelen@redhat.com> - 7.7p1-2 + 0.10.3-4
 - Do not break quotes parsing in configuration file (#1566295)
 
