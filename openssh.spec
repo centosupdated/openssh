@@ -182,12 +182,11 @@ Patch802: openssh-6.6p1-GSSAPIEnablek5users.patch
 # Documentation about GSSAPI
 # from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=765655
 Patch803: openssh-7.1p1-gssapi-documentation.patch
-# use default_ccache_name from /etc/krb5.conf (#991186)
-Patch804: openssh-6.3p1-krb5-use-default_ccache_name.patch
+# Improve ccache handling in openssh (#991186, #1199363, #1566494)
+# https://bugzilla.mindrot.org/show_bug.cgi?id=2775
+Patch804: openssh-7.7p1-gssapi-new-unique.patch
 # Respect k5login_directory option in krk5.conf (#1328243)
 Patch805: openssh-7.2p2-k5login_directory.patch
-# Do not export KRBCCNAME if the default path is used (#1199363)
-Patch806: openssh-7.5p1-gss-environment.patch
 # Support SHA2 in GSS key exchanges from draft-ssorce-gss-keyex-sha2-02
 Patch807: openssh-7.5p1-gssapi-kex-with-ec.patch
 
@@ -232,7 +231,6 @@ Patch951: openssh-7.6p1-pkcs11-uri.patch
 Patch952: openssh-7.6p1-pkcs11-ecdsa.patch
 # Opening tun devices fails + other regressions in OpenSSH v7.7 (#2855, #1567775)
 Patch953: openssh-7.7p1-tun-devices.patch
-
 
 License: BSD
 Group: Applications/Internet
@@ -435,7 +433,6 @@ popd
 %patch803 -p1 -b .gss-docs
 %patch804 -p1 -b .ccache_name
 %patch805 -p1 -b .k5login
-%patch806 -p1 -b .gss-env
 # 
 %patch900 -p1 -b .canohost
 %patch901 -p1 -b .kuserok
@@ -813,7 +810,7 @@ getent passwd sshd >/dev/null || \
 - Drop support for ExposeAuthenticationMethods option
 
 * Mon Sep 11 2017 Jakub Jelen <jjelen@redhat.com> - 7.5p1-6 + 0.10.3-2
-- Do not export KRBCCNAME if the default path is used (#1199363)
+- Do not export KRB5CCNAME if the default path is used (#1199363)
 - Add enablement for openssl-ibmca and openssl-ibmpkcs11 (#1477636)
 - Add new GSSAPI kex algorithms with SHA-2, but leave them disabled for now
 - Enforce pam_sepermit for all logins in SSH (#1492313)
