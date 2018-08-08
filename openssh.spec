@@ -150,7 +150,7 @@ Patch607: openssh-5.8p2-sigpipe.patch
 Patch609: openssh-7.2p2-x11.patch
 
 #?
-Patch700: openssh-7.2p1-fips.patch
+Patch700: openssh-7.7p1-fips.patch
 #?
 Patch702: openssh-5.1p1-askpass-progress.patch
 #https://bugzilla.redhat.com/show_bug.cgi?id=198332
