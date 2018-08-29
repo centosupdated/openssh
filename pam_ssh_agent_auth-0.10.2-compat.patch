@@ -92,21 +92,21 @@ diff -up openssh/pam_ssh_agent_auth-0.10.3/iterate_ssh_agent_keys.c.psaa-compat 
  
  void
 -agent_action(Buffer *buf, char ** action, size_t count)
-+agent_action(struct sshbuf *buf, char ** action, size_t count)
++agent_action(struct sshbuf **buf, char ** action, size_t count)
  {
      size_t i;
 -    pamsshagentauth_buffer_init(buf);
 +    int r;
  
 -    pamsshagentauth_buffer_put_int(buf, count);
-+    if ((buf = sshbuf_new()) == NULL)
++    if ((*buf = sshbuf_new()) == NULL)
 +        fatal("%s: sshbuf_new failed", __func__);
-+    if ((r = sshbuf_put_u32(buf, count)) != 0)
++    if ((r = sshbuf_put_u32(*buf, count)) != 0)
 +        fatal("%s: buffer error: %s", __func__, ssh_err(r));
  
      for (i = 0; i < count; i++) {
 -        pamsshagentauth_buffer_put_cstring(buf, action[i]);
-+        if ((r = sshbuf_put_cstring(buf, action[i])) != 0)
++        if ((r = sshbuf_put_cstring(*buf, action[i])) != 0)
 +            fatal("%s: buffer error: %s", __func__, ssh_err(r));
      }
  }
@@ -152,7 +152,7 @@ diff -up openssh/pam_ssh_agent_auth-0.10.3/iterate_ssh_agent_keys.c.psaa-compat 
          free_logbuf = 1;
          action_logbuf = log_action(reported_argv, count);
 -        agent_action(&action_agentbuf, reported_argv, count);
-+        agent_action(action_agentbuf, reported_argv, count);
++        agent_action(&action_agentbuf, reported_argv, count);
          pamsshagentauth_free_command_line(reported_argv, count);
      }
      else {

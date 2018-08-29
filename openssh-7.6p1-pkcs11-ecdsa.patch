@@ -29,7 +29,7 @@ diff -up openssh-7.6p1/ssh-pkcs11-client.c.pkcs11-ecdsa openssh-7.6p1/ssh-pkcs11
  {
  	static RSA_METHOD helper_rsa;
  
-@@ -152,6 +160,85 @@ wrap_key(RSA *rsa)
+@@ -152,6 +160,88 @@ wrap_key(RSA *rsa)
  	return (0);
  }
  
@@ -38,19 +38,20 @@ diff -up openssh-7.6p1/ssh-pkcs11-client.c.pkcs11-ecdsa openssh-7.6p1/ssh-pkcs11
 +pkcs11_ecdsa_private_sign(const unsigned char *from, int flen,
 +    const BIGNUM *inv, const BIGNUM *rp, EC_KEY * ecdsa)
 +{
-+	struct sshkey *key;
++	struct sshkey *key = NULL;
 +	u_char *blob, *signature = NULL;
 +	size_t blen, slen = 0;
-+	struct sshbuf *msg;
++	struct sshbuf *msg = NULL;
 +	ECDSA_SIG *ret = NULL;
 +	BIGNUM *r = NULL, *s = NULL;
 +	int rv;
 +
-+	key = sshkey_new(KEY_ECDSA);
++	if ((key = sshkey_new(KEY_ECDSA)) == NULL)
++		fatal("%s: sshkey_new failed", __func__);
 +	key->ecdsa = ecdsa;
 +	key->ecdsa_nid = sshkey_ecdsa_key_to_nid(ecdsa);
 +	if (sshkey_to_blob(key, &blob, &blen) == 0)
-+		return NULL;
++		goto out;
 +	if ((msg = sshbuf_new()) == NULL)
 +		fatal("%s: sshbuf_new failed", __func__);
 +	if ((rv = sshbuf_put_u8(msg, SSH2_AGENTC_SIGN_REQUEST)) != 0 ||
@@ -76,6 +77,8 @@ diff -up openssh-7.6p1/ssh-pkcs11-client.c.pkcs11-ecdsa openssh-7.6p1/ssh-pkcs11
 +		}
 +		free(signature);
 +	}
++out:
++	sshkey_free(key);
 +	sshbuf_free(msg);
 +	return (ret);
 +}

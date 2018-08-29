@@ -50,10 +50,10 @@ index 8f32464..18a2ca4 100644
 +
 +					cp = line;
 +					arg = strdelim(&cp);
-+					if (*arg == '\0')
++					if (arg && *arg == '\0')
 +						arg = strdelim(&cp);
 +
-+					if (strcmp(arg, "privsep_preauth") == 0) {
++					if (arg && strcmp(arg, "privsep_preauth") == 0) {
 +						arg = strdelim(&cp);
 +						if (!arg || *arg == '\0') {
 +							debug("%s: privsep_preauth is empty", __func__);

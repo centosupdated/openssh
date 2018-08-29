@@ -371,7 +371,7 @@ index ed23f06d..bdb3109a 100644
  					/* If we're already complete - protocol error */
  					if (maj_status == GSS_S_COMPLETE)
  						packet_disconnect("Protocol error: received token when complete");
-@@ -344,4 +345,381 @@ kexgss_client(struct ssh *ssh) {
+@@ -344,4 +345,382 @@ kexgss_client(struct ssh *ssh) {
  	return kex_send_newkeys(ssh);
  }
  
@@ -385,7 +385,7 @@ index ed23f06d..bdb3109a 100644
 +	u_char *server_pub = NULL;
 +	u_int server_pub_len = 0;
 +	BIGNUM *shared_secret = NULL;
-+	u_char *kbuf;
++	u_char *kbuf = NULL;
 +	u_char *serverhostkey = NULL;
 +	u_char *empty = "";
 +	char *msg;
@@ -446,8 +446,9 @@ index ed23f06d..bdb3109a 100644
 +		    sizeof(kex->c25519_client_key));
 +#endif
 +
-+		sshbuf_put_string(Q_C, kex->c25519_client_pubkey,
-+		    sizeof(kex->c25519_client_pubkey));
++		if ((r = sshbuf_put_string(Q_C, kex->c25519_client_pubkey,
++		    sizeof(kex->c25519_client_pubkey))) != 0)
++			fatal("%s: buffer error: %s", __func__, ssh_err(r));
 +		break;
 +	default:
 +		fatal("%s: Unexpected KEX type %d", __func__, kex->kex_type);
@@ -765,7 +766,7 @@ index b7da8823..a7c42803 100644
  
  extern ServerOptions options;
  
-@@ -303,4 +304,336 @@ kexgss_server(struct ssh *ssh)
+@@ -303,4 +304,338 @@ kexgss_server(struct ssh *ssh)
  		ssh_gssapi_rekey_creds();
  	return 0;
  }
@@ -787,7 +788,7 @@ index b7da8823..a7c42803 100644
 +	gss_buffer_desc send_tok = GSS_C_EMPTY_BUFFER;
 +	Gssctxt *ctxt = NULL;
 +	u_int slen, klen = 0;
-+	u_char *kbuf;
++	u_char *kbuf = NULL;
 +	BIGNUM *shared_secret = NULL;
 +	int type = 0;
 +	gss_OID oid;
@@ -854,8 +855,9 @@ index b7da8823..a7c42803 100644
 +		dump_digest("server private key:", c25519_server_key,
 +		    sizeof(c25519_server_key));
 +#endif
-+		sshbuf_put_string(Q_S, c25519_server_pubkey,
-+		    sizeof(c25519_server_pubkey));
++		if ((r = sshbuf_put_string(Q_S, c25519_server_pubkey,
++		    sizeof(c25519_server_pubkey))) != 0)
++			fatal("%s: buffer error: %s", __func__, ssh_err(r));
 +		break;
 +	default:
 +		fatal("%s: Unexpected KEX type %d", __func__, kex->kex_type);
@@ -1036,7 +1038,8 @@ index b7da8823..a7c42803 100644
 +	{
 +		const u_char *ptr;
 +		size_t len;
-+		sshbuf_get_string_direct(Q_S, &ptr, &len);
++		if ((r = sshbuf_get_string_direct(Q_S, &ptr, &len)) != 0)
++			fatal("%s: buffer error: %s", __func__, ssh_err(r));
 +		packet_put_string(ptr, len);
 +	}
 +	packet_put_string(msg_tok.value, msg_tok.length);

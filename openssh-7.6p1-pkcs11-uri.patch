@@ -3469,7 +3469,7 @@ index 00000000..da15c164
 +    struct sshbuf *value)
 +{
 +	char *new_part;
-+	size_t size;
++	size_t size = 0;
 +
 +	if (value == NULL)
 +		return NULL;
@@ -3482,7 +3482,7 @@ index 00000000..da15c164
 +	sshbuf_free(value);
 +	free(part);
 +
-+	if (size < 0)
++	if (size <= 0)
 +		return NULL;
 +	return new_part;
 +}
@@ -3490,7 +3490,7 @@ index 00000000..da15c164
 +char *
 +pkcs11_uri_get(struct pkcs11_uri *uri)
 +{
-+	size_t size = -1;
++	size_t size = 0;
 +	char *p = NULL, *path = NULL, *query = NULL;
 +
 +	/* compose a percent-encoded ID */
@@ -3549,7 +3549,7 @@ index 00000000..da15c164
 +err:
 +	free(query);
 +	free(path);
-+	if (size < 0)
++	if (size <= 0)
 +		return NULL;
 +	return p;
 +}
