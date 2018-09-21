@@ -511,6 +511,7 @@ fi
 	--with-ssl-engine \
 	--with-ipaddr-display \
 	--with-pie=no \
+	--without-hardening `# The hardening flags are configured by system` \
 	--with-systemd \
 	--with-default-pkcs11-provider=yes \
 %if %{ldap}
