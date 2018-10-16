@@ -183,6 +183,8 @@ Patch804: openssh-7.7p1-gssapi-new-unique.patch
 Patch805: openssh-7.2p2-k5login_directory.patch
 # Support SHA2 in GSS key exchanges from draft-ssorce-gss-keyex-sha2-02
 Patch807: openssh-7.5p1-gssapi-kex-with-ec.patch
+# Do not break when using AuthenticationMethods with gssapi-keyex auth method (#1625366)
+Patch808: openssh-7.9p1-gsskex-method.patch
 
 Patch900: openssh-6.1p1-gssapi-canohost.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1780
@@ -443,6 +445,7 @@ popd
 %patch951 -p1 -b .pkcs11-uri
 %patch952 -p1 -b .pkcs11-ecdsa
 %patch953 -p1 -b .scp-ipv6
+%patch808 -p1 -b .gsskex-method
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
