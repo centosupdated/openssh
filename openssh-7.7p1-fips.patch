@@ -528,7 +528,7 @@ diff -up openssh-7.7p1/sshconnect2.c.fips openssh-7.7p1/sshconnect2.c
  	maxlen = strlen(avail) + 1;
  	first = xmalloc(maxlen);
  	last = xmalloc(maxlen);
-@@ -290,21 +293,26 @@ ssh_kex2(char *host, struct sockaddr *ho
+@@ -290,23 +293,28 @@ ssh_kex2(char *host, struct sockaddr *ho
  
  #ifdef GSSAPI
  	if (options.gss_keyex) {
@@ -536,7 +536,9 @@ diff -up openssh-7.7p1/sshconnect2.c.fips openssh-7.7p1/sshconnect2.c
 -		 * client to the key exchange algorithm proposal */
 -		orig = options.kex_algorithms;
 -
--		if (options.gss_trust_dns)
+-		if (options.gss_server_identity)
+-			gss_host = options.gss_server_identity;
+-		else if (options.gss_trust_dns)
 -			gss_host = (char *)get_canonical_hostname(active_state, 1);
 -		else
 -			gss_host = host;
@@ -555,7 +557,9 @@ diff -up openssh-7.7p1/sshconnect2.c.fips openssh-7.7p1/sshconnect2.c
 +			 * client to the key exchange algorithm proposal */
 +			orig = options.kex_algorithms;
 +
-+			if (options.gss_trust_dns)
++			if (options.gss_server_identity)
++				gss_host = options.gss_server_identity;
++			else if (options.gss_trust_dns)
 +				gss_host = (char *)get_canonical_hostname(active_state, 1);
 +			else
 +				gss_host = host;

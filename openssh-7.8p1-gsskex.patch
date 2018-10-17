@@ -2431,7 +2431,7 @@ diff -up openssh/sshconnect2.c.gsskex openssh/sshconnect2.c
  /*
   * SSH2 key exchange
   */
-@@ -162,9 +280,34 @@ ssh_kex2(char *host, struct sockaddr *ho
+@@ -162,9 +280,36 @@ ssh_kex2(char *host, struct sockaddr *ho
  	struct kex *kex;
  	int r;
  
@@ -2449,7 +2449,9 @@ diff -up openssh/sshconnect2.c.gsskex openssh/sshconnect2.c
 +		 * client to the key exchange algorithm proposal */
 +		orig = options.kex_algorithms;
 +
-+		if (options.gss_trust_dns)
++		if (options.gss_server_identity)
++			gss_host = options.gss_server_identity;
++		else if (options.gss_trust_dns)
 +			gss_host = (char *)get_canonical_hostname(active_state, 1);
 +		else
 +			gss_host = host;
