@@ -223,6 +223,9 @@ Patch951: openssh-7.6p1-pkcs11-uri.patch
 Patch952: openssh-7.6p1-pkcs11-ecdsa.patch
 # Unbreak scp between two IPv6 hosts (#1620333)
 Patch953: openssh-7.8p1-scp-ipv6.patch
+# Allow to disable RSA signatures with SHA-1 in server
+# https://bugzilla.mindrot.org/show_bug.cgi?id=2746
+Patch954: openssh-7.9p1-disable-sha1.patch
 
 License: BSD
 Group: Applications/Internet
@@ -446,6 +449,7 @@ popd
 %patch952 -p1 -b .pkcs11-ecdsa
 %patch953 -p1 -b .scp-ipv6
 %patch808 -p1 -b .gsskex-method
+%patch954 -p1 -b .disable-sha1
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
