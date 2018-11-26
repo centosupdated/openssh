@@ -226,6 +226,9 @@ Patch953: openssh-7.8p1-scp-ipv6.patch
 # Allow to disable RSA signatures with SHA-1 in server
 # https://bugzilla.mindrot.org/show_bug.cgi?id=2746
 Patch954: openssh-7.9p1-disable-sha1.patch
+# Backport Match final so the crypto-policies do not break canonicalization (#1630166)
+# https://bugzilla.mindrot.org/show_bug.cgi?id=2906
+Patch955: openssh-7.9p1-match-final.patch
 
 License: BSD
 Group: Applications/Internet
@@ -450,6 +453,7 @@ popd
 %patch953 -p1 -b .scp-ipv6
 %patch808 -p1 -b .gsskex-method
 %patch954 -p1 -b .disable-sha1
+%patch955 -p1 -b .match-final
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
