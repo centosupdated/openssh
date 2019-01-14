@@ -231,6 +231,8 @@ Patch954: openssh-7.9p1-disable-sha1.patch
 Patch955: openssh-7.9p1-match-final.patch
 # Backport more after-release fixes (#1665611)
 Patch956: openssh-7.9p1-backports.patch
+# Backport patch for CVE-2018-20685 (#1665786)
+Patch957: openssh-7.9p1-CVE-2018-20685.patch
 
 License: BSD
 Group: Applications/Internet
@@ -457,6 +459,7 @@ popd
 %patch954 -p1 -b .disable-sha1
 %patch955 -p1 -b .match-final
 %patch956 -p1 -b .backports
+%patch957 -p1 -b .CVE-2018-20685
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
