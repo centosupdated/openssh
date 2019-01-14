@@ -229,6 +229,8 @@ Patch954: openssh-7.9p1-disable-sha1.patch
 # Backport Match final so the crypto-policies do not break canonicalization (#1630166)
 # https://bugzilla.mindrot.org/show_bug.cgi?id=2906
 Patch955: openssh-7.9p1-match-final.patch
+# Backport more after-release fixes (#1665611)
+Patch956: openssh-7.9p1-backports.patch
 
 License: BSD
 Group: Applications/Internet
@@ -454,6 +456,7 @@ popd
 %patch808 -p1 -b .gsskex-method
 %patch954 -p1 -b .disable-sha1
 %patch955 -p1 -b .match-final
+%patch956 -p1 -b .backports
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
