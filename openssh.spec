@@ -233,6 +233,9 @@ Patch955: openssh-7.9p1-match-final.patch
 Patch956: openssh-7.9p1-backports.patch
 # Backport patch for CVE-2018-20685 (#1665786)
 Patch957: openssh-7.9p1-CVE-2018-20685.patch
+# ssh-copy-id is unmaintained: Aggreagete patches
+#  - do not return 0 if the write fails (full disk)
+Patch958: openssh-7.9p1-ssh-copy-id.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -452,6 +455,7 @@ popd
 %patch955 -p1 -b .match-final
 %patch956 -p1 -b .backports
 %patch957 -p1 -b .CVE-2018-20685
+%patch958 -p1 -b .ssh-copy-id
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
