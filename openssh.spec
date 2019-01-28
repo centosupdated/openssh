@@ -235,7 +235,6 @@ Patch956: openssh-7.9p1-backports.patch
 Patch957: openssh-7.9p1-CVE-2018-20685.patch
 
 License: BSD
-Group: Applications/Internet
 Requires: /sbin/nologin
 Obsoletes: openssh-clients-fips, openssh-server-fips
 Obsoletes: openssh-server-sysvinit
@@ -285,14 +284,12 @@ BuildRequires: gnupg2
 
 %package clients
 Summary: An open source SSH client applications
-Group: Applications/Internet
 Requires: openssh = %{version}-%{release}
 Requires: fipscheck-lib%{_isa} >= 1.3.0
 Requires: crypto-policies >= 20180306-1
 
 %package server
 Summary: An open source SSH server daemon
-Group: System Environment/Daemons
 Requires: openssh = %{version}-%{release}
 Requires(pre): /usr/sbin/useradd
 Requires: pam >= 1.0.1-3
@@ -304,29 +301,24 @@ Requires: crypto-policies >= 20180306-1
 %package ldap
 Summary: A LDAP support for open source SSH server daemon
 Requires: openssh = %{version}-%{release}
-Group: System Environment/Daemons
 %endif
 
 %package keycat
 Summary: A mls keycat backend for openssh
 Requires: openssh = %{version}-%{release}
-Group: System Environment/Daemons
 
 %package askpass
 Summary: A passphrase dialog for OpenSSH and X
-Group: Applications/Internet
 Requires: openssh = %{version}-%{release}
 Obsoletes: openssh-askpass-gnome
 Provides: openssh-askpass-gnome
 
 %package cavs
 Summary: CAVS tests for FIPS validation
-Group: Applications/Internet
 Requires: openssh = %{version}-%{release}
 
 %package -n pam_ssh_agent_auth
 Summary: PAM module for authentication with ssh-agent
-Group: System Environment/Base
 Version: %{pam_ssh_agent_ver}
 Release: %{pam_ssh_agent_rel}.%{openssh_rel}%{?dist}%{?rescue_rel}.1
 License: BSD
