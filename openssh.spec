@@ -240,6 +240,8 @@ Patch958: openssh-7.9p1-ssh-copy-id.patch
 # log when a client requests an interactive session and only sftp is allowed
 # https://bugzilla.mindrot.org/show_bug.cgi?id=2960
 Patch959: openssh-7.9p1-log-sftp-only-connections.patch
+# Update cached passwd structure after PAM authentication (#1674541)
+Patch960: openssh-7.9p1-updated-cached-pw.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -461,6 +463,7 @@ popd
 %patch957 -p1 -b .CVE-2018-20685
 %patch958 -p1 -b .ssh-copy-id
 %patch959 -p1 -b .log-sftp-only
+%patch960 -p1 -b .update-pw
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
