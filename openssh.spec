@@ -92,9 +92,6 @@ Source13: sshd-keygen
 Source14: sshd.tmpfiles
 Source15: sshd-keygen.target
 
-# Internal debug
-Patch0: openssh-5.9p1-wIm.patch
-
 #https://bugzilla.mindrot.org/show_bug.cgi?id=2581
 Patch100: openssh-6.7p1-coverity.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1894
@@ -387,10 +384,6 @@ The module is most useful for su and sudo service stacks.
 %prep
 gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
 %setup -q -a 4
-#Do not enable by default
-%if 0
-%patch0 -p1 -b .wIm
-%endif
 
 # investigate %%patch102 -p1 -b .getaddrinfo
 
@@ -470,10 +463,6 @@ popd
 %patch700 -p1 -b .fips
 
 %patch100 -p1 -b .coverity
-
-%if 0
-# Nothing here yet
-%endif
 
 autoreconf
 pushd pam_ssh_agent_auth-%{pam_ssh_agent_ver}
