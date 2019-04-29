@@ -142,7 +142,7 @@ forwarding_test() {
     fi
 
     rlPhaseStartCleanup
-        rlRun "userdel -r $USER"
+        rlRun "userdel -rf $USER"
         rlRun "popd"
         rlFileRestore
         rlServiceRestore sshd
