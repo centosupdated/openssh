@@ -207,6 +207,9 @@ Patch953: openssh-7.8p1-scp-ipv6.patch
 Patch958: openssh-7.9p1-ssh-copy-id.patch
 # Update cached passwd structure after PAM authentication (#1674541)
 Patch960: openssh-7.9p1-updated-cached-pw.patch
+# Verify the SCP vulnerabilities are fixed in the package testsuite
+# https://bugzilla.mindrot.org/show_bug.cgi?id=3007
+Patch961: openssh-8.0p1-scp-tests.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -410,6 +413,7 @@ popd
 %patch953 -p1 -b .scp-ipv6
 %patch958 -p1 -b .ssh-copy-id
 %patch960 -p1 -b .update-pw
+%patch961 -p1 -b .scp-tests
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
