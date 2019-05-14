@@ -214,6 +214,8 @@ Patch961: openssh-8.0p1-scp-tests.patch
 Patch962: openssh-8.0p1-crypto-policies.patch
 # Use OpenSSL high-level API to produce and verify signatures (#1707485)
 Patch963: openssh-8.0p1-openssl-evp.patch
+# Use OpenSSL KDF (#1631761)
+Patch964: openssh-8.0p1-openssl-kdf.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -420,6 +422,7 @@ popd
 %patch961 -p1 -b .scp-tests
 %patch962 -p1 -b .crypto-policies
 %patch963 -p1 -b .openssl-evp
+%patch964 -p1 -b .openssl-kdf
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
