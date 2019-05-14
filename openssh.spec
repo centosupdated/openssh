@@ -212,6 +212,8 @@ Patch960: openssh-7.9p1-updated-cached-pw.patch
 Patch961: openssh-8.0p1-scp-tests.patch
 # Mention crypto-policies in manual pages (#1668325)
 Patch962: openssh-8.0p1-crypto-policies.patch
+# Use OpenSSL high-level API to produce and verify signatures (#1707485)
+Patch963: openssh-8.0p1-openssl-evp.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -417,6 +419,7 @@ popd
 %patch960 -p1 -b .update-pw
 %patch961 -p1 -b .scp-tests
 %patch962 -p1 -b .crypto-policies
+%patch963 -p1 -b .openssl-evp
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
