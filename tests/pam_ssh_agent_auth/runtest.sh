@@ -176,7 +176,7 @@ _EOF
     rlPhaseStartCleanup
         rlRun "popd"
         rlRun "rm -r $TmpDir" 0 "Removing tmp directory"
-        rlRun "userdel -r $USER"
+        rlRun "userdel -fr $USER"
         rlFileRestore
         rlServiceRestore sshd
     rlPhaseEnd
