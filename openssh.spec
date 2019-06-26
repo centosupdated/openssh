@@ -219,8 +219,6 @@ Patch966: openssh-8.0p1-agent-certs-sha2.patch
 
 License: BSD
 Requires: /sbin/nologin
-Obsoletes: openssh-clients-fips, openssh-server-fips
-Obsoletes: openssh-server-sysvinit
 
 %if ! %{no_gnome_askpass}
 %if %{gtk2}
@@ -293,8 +291,6 @@ Requires: openssh = %{version}-%{release}
 %package askpass
 Summary: A passphrase dialog for OpenSSH and X
 Requires: openssh = %{version}-%{release}
-Obsoletes: openssh-askpass-gnome
-Provides: openssh-askpass-gnome
 
 %package cavs
 Summary: CAVS tests for FIPS validation
