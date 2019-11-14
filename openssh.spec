@@ -210,6 +210,8 @@ Patch962: openssh-8.0p1-crypto-policies.patch
 Patch963: openssh-8.0p1-openssl-evp.patch
 # Use OpenSSL KDF (#1631761)
 Patch964: openssh-8.0p1-openssl-kdf.patch
+# Unbreak seccomp filter with latest glibc (#1771946)
+Patch965: openssh-8.1p1-seccomp-nanosleep.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -410,6 +412,7 @@ popd
 %patch962 -p1 -b .crypto-policies
 %patch963 -p1 -b .openssl-evp
 %patch964 -p1 -b .openssl-kdf
+%patch965 -p1 -b .seccomp-nanosleep
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
