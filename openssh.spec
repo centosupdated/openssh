@@ -210,7 +210,7 @@ Patch962: openssh-8.0p1-crypto-policies.patch
 Patch963: openssh-8.0p1-openssl-evp.patch
 # Use OpenSSL KDF (#1631761)
 Patch964: openssh-8.0p1-openssl-kdf.patch
-# Unbreak seccomp filter with latest glibc (#1771946)
+# Unbreak seccomp filter with latest glibc (#1771946, #1777054)
 Patch965: openssh-8.1p1-seccomp-nanosleep.patch
 
 License: BSD

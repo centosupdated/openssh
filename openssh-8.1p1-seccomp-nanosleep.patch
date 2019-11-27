@@ -19,3 +19,24 @@ index b5cda70b..be239767 100644
  	SC_ALLOW(__NR__newselect),
  #endif
 
+commit 500c30eaf88f26e4a74b06717fe04afec7a7516f
+Author: Jakub Jelen <jjelen@redhat.com>
+Date:   Wed Nov 27 11:06:55 2019 +0100
+
+    sandbox-seccomp: Allow clock_nanosleep on ARM
+
+diff --git a/sandbox-seccomp-filter.c b/sandbox-seccomp-filter.c
+index be239767..3ef30c9d 100644
+--- a/sandbox-seccomp-filter.c
++++ b/sandbox-seccomp-filter.c
+@@ -245,6 +245,9 @@ static const struct sock_filter preauth_insns[] = {
+ #ifdef __NR_clock_nanosleep
+ 	SC_ALLOW(__NR_clock_nanosleep),
+ #endif
++#ifdef __NR_clock_nanosleep_time64
++	SC_ALLOW(__NR_clock_nanosleep_time64),
++#endif
+ #ifdef __NR__newselect
+ 	SC_ALLOW(__NR__newselect),
+ #endif
+
