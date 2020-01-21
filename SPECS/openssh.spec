@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 2
+%global openssh_rel 3
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -733,6 +733,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Tue Jul 23 2019 Jakub Jelen <jjelen@redhat.com> - 8.0p1-3 + 0.10.3-7
+- Fix typos in manual pages (#1668325)
+- Use the upstream support for PKCS#8 PEM files alongside with the legacy PEM files (#1712436)
+- Unbreak ssh-keygen -A in FIPS mode (#1732424)
+- Add missing RSA certificate types to offered hostkey types in FIPS mode (#1732449)
+
 * Wed Jun 12 2019 Jakub Jelen <jjelen@redhat.com> - 8.0p1-2 + 0.10.3-7
 - Allow specifying a pin-value in PKCS #11 URI in ssh-add (#1639698)
 - Whitelist another syscall variant for s390x cryptographic module (ibmca engine) (#1714915)
