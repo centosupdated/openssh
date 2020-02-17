@@ -340,7 +340,7 @@ diff -up openssh-8.0p1/ssh.c.fips openssh-8.0p1/ssh.c
  	seed_rng();
  
 +	if (FIPS_mode()) {
-+		logit("FIPS mode initialized");
++		debug("FIPS mode initialized");
 +	}
 +
  	/*
@@ -489,7 +489,7 @@ diff -up openssh-8.0p1/sshd.c.fips openssh-8.0p1/sshd.c
  	log_init(__progname, options.log_level, options.log_facility, log_stderr);
  
 +	if (FIPS_mode()) {
-+		logit("FIPS mode initialized");
++		debug("FIPS mode initialized");
 +	}
 +
  	/* Chdir to the root directory so that the current disk can be
