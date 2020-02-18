@@ -239,6 +239,7 @@ BuildRequires: perl-podlators
 BuildRequires: systemd-devel
 BuildRequires: gcc
 BuildRequires: p11-kit-devel
+BuildRequires: libfido2-devel
 Recommends: p11-kit
 
 %if %{kerberos5}
@@ -477,6 +478,7 @@ fi
 	--without-hardening `# The hardening flags are configured by system` \
 	--with-systemd \
 	--with-default-pkcs11-provider=yes \
+	--with-security-key-builtin=yes \
 %if %{ldap}
 	--with-ldap \
 %endif
