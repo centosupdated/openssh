@@ -213,6 +213,8 @@ Patch963: openssh-8.0p1-openssl-evp.patch
 Patch964: openssh-8.0p1-openssl-kdf.patch
 # sk-dummy.so built with -fvisibility=hidden does not work
 Patch965: openssh-8.2p1-visibility.patch
+# Do not break X11 without IPv6
+Patch966: openssh-8.2p1-x11-without-ipv6.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -415,6 +417,7 @@ popd
 %patch963 -p1 -b .openssl-evp
 %patch964 -p1 -b .openssl-kdf
 %patch965 -p1 -b .visibility
+%patch966 -p1 -b .x11-ipv6
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
