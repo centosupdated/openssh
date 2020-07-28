@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 3
+%global openssh_rel 5
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -216,6 +216,20 @@ Patch963: openssh-8.0p1-openssl-evp.patch
 Patch964: openssh-8.0p1-openssl-kdf.patch
 # Use new OpenSSL for PEM export to avoid MD5 dependency (#1712436)
 Patch965: openssh-8.0p1-openssl-pem.patch
+# Seed from dev/random if requested (#1785655)
+Patch966: openssh-8.0p1-entropy.patch
+# Unbreak ssh-keyscan RSA keys without SHA1 (#1744108)
+Patch967: openssh-8.0p1-keyscan-rsa-sha2.patch
+# Detect proxyJump loops in configuration files (#1804099)
+Patch968: openssh-8.0p1-proxyjump-loops.patch
+# ssh-keygen should default to SHA2-based signature algorithm (#1790610)
+Patch969: openssh-8.0p1-keygen-sha2.patch
+# RDomain is not suported on non-OpenBSD (#1807686)
+# https://bugzilla.mindrot.org/show_bug.cgi?id=3126
+Patch970: openssh-8.0p1-rdomain.patch
+# Do not fail X11 forwarding if IPv6 is disabled (#1662189)
+# https://bugzilla.mindrot.org/show_bug.cgi?id=2143
+Patch971: openssh-8.0p1-x11-without-ipv6.patch
 
 License: BSD
 Group: Applications/Internet
@@ -239,7 +253,6 @@ BuildRequires: autoconf, automake, perl-interpreter, perl-generators, zlib-devel
 BuildRequires: audit-libs-devel >= 2.0.5
 BuildRequires: util-linux, groff
 BuildRequires: pam-devel
-BuildRequires: fipscheck-devel >= 1.3.0
 BuildRequires: openssl-devel >= 0.9.8j
 BuildRequires: perl-podlators
 BuildRequires: systemd-devel
@@ -270,7 +283,6 @@ BuildRequires: gnupg2
 Summary: An open source SSH client applications
 Group: Applications/Internet
 Requires: openssh = %{version}-%{release}
-Requires: fipscheck-lib%{_isa} >= 1.3.0
 Requires: crypto-policies >= 20180306-1
 
 %package server
@@ -279,7 +291,6 @@ Group: System Environment/Daemons
 Requires: openssh = %{version}-%{release}
 Requires(pre): /usr/sbin/useradd
 Requires: pam >= 1.0.1-3
-Requires: fipscheck-lib%{_isa} >= 1.3.0
 Requires: crypto-policies >= 20180306-1
 %{?systemd_requires}
 
@@ -431,6 +442,12 @@ popd
 %patch963 -p1 -b .openssl-evp
 %patch964 -p1 -b .openssl-kdf
 %patch965 -p1 -b .openssl-pem
+%patch966 -p1 -b .entropy
+%patch967 -p1 -b .keyscan
+%patch968 -p1 -b .proxyjump-loops
+%patch969 -p1 -b .keygen-sha2
+%patch970 -p1 -b .rdomain
+%patch971 -p1 -b .x11-ipv6
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -556,14 +573,6 @@ make
 popd
 %endif
 
-# Add generation of HMAC checksums of the final stripped binaries
-%global __spec_install_post \
-    %%{?__debug_package:%%{__debug_install_post}} \
-    %%{__arch_install_post} \
-    %%{__os_install_post} \
-    fipshmac -d $RPM_BUILD_ROOT%{_libdir}/fipscheck $RPM_BUILD_ROOT%{_bindir}/ssh $RPM_BUILD_ROOT%{_sbindir}/sshd \
-%{nil}
-
 %check
 #to run tests use "--with check"
 %if %{?_with_check:1}%{!?_with_check:0}
@@ -582,7 +591,6 @@ rm -f $RPM_BUILD_ROOT%{_sysconfdir}/ssh/ldap.conf
 install -d $RPM_BUILD_ROOT/etc/pam.d/
 install -d $RPM_BUILD_ROOT/etc/sysconfig/
 install -d $RPM_BUILD_ROOT%{_libexecdir}/openssh
-install -d $RPM_BUILD_ROOT%{_libdir}/fipscheck
 install -m644 %{SOURCE2} $RPM_BUILD_ROOT/etc/pam.d/sshd
 install -m644 %{SOURCE6} $RPM_BUILD_ROOT/etc/pam.d/ssh-keycat
 install -m644 %{SOURCE7} $RPM_BUILD_ROOT/etc/sysconfig/sshd
@@ -653,7 +661,6 @@ getent passwd sshd >/dev/null || \
 
 %files clients
 %attr(0755,root,root) %{_bindir}/ssh
-%attr(0644,root,root) %{_libdir}/fipscheck/ssh.hmac
 %attr(0644,root,root) %{_mandir}/man1/ssh.1*
 %attr(0755,root,root) %{_bindir}/scp
 %attr(0644,root,root) %{_mandir}/man1/scp.1*
@@ -680,7 +687,6 @@ getent passwd sshd >/dev/null || \
 %files server
 %dir %attr(0711,root,root) %{_var}/empty/sshd
 %attr(0755,root,root) %{_sbindir}/sshd
-%attr(0644,root,root) %{_libdir}/fipscheck/sshd.hmac
 %attr(0755,root,root) %{_libexecdir}/openssh/sftp-server
 %attr(0755,root,root) %{_libexecdir}/openssh/sshd-keygen
 %attr(0644,root,root) %{_mandir}/man5/sshd_config.5*
@@ -733,6 +739,24 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Tue Mar 24 2020 Jakub Jelen <jjelen@redhat.com> - 8.0p1-5 + 0.10.3-7
+- Do not print "no slots" warning by default (#1744220)
+- Unbreak connecting using gssapi through proxy commands (#1749862)
+- Document in manual pages that CASignatureAlgorithms are handled by crypto policies (#1790604)
+- Use SHA2-based signature algorithms by default for signing certificates (#1790610)
+- Prevent simple ProxyJump loops in configuration files (#1804099)
+- Teach ssh-keyscan to use SHA2 RSA variants (#1744108)
+- Do not fail hard if getrandom() is not available and no SSH_USE_STRONG_RNG is specified (#1812120)
+- Improve wording of crypto policies references in manual pages (#1812854)
+- Do not break X11 forwarding if IPv6 is disabled (#1662189)
+- Enable SHA2-based GSSAPI key exchange algorithms by default (#1816226)
+- Mark RDomain server configuration option unsupported in RHEL (#1807686)
+- Clarify crypto policies defaults in manual pages (#1724195)
+- Mention RSA SHA2 variants in ssh-keygen manual page (#1665900)
+
+* Wed Jan 08 2020 Jakub Jelen <jjelen@redhat.com> - 8.0p1-4 + 0.10.3-7
+- Restore entropy patch for CC certification (#1785655)
+
 * Tue Jul 23 2019 Jakub Jelen <jjelen@redhat.com> - 8.0p1-3 + 0.10.3-7
 - Fix typos in manual pages (#1668325)
 - Use the upstream support for PKCS#8 PEM files alongside with the legacy PEM files (#1712436)
