@@ -661,6 +661,9 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Tue Sep 29 2020 Jakub Jelen <jjelen@redhat.com> - 8.4p1-1 + 0.10.4-1
+- New upstream release of OpenSSH and pam_ssh_agent_auth (#1882995)
+
 * Fri Aug 21 2020 Jakub Jelen <jjelen@redhat.com> - 8.3p1-4 + 0.10.3-10
 - Remove openssh-ldap subpackage (#1871025)
 - pkcs11: Do not crash with invalid paths in ssh-agent (#1868996)
