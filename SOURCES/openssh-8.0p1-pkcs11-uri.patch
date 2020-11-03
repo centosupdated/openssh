@@ -2583,7 +2583,8 @@ index 70f06bff..59332945 100644
  	}
 -	if (p->nslots == 0) {
 +	if (m->nslots == 0) {
- 		error("%s: provider %s returned no slots", __func__,
+-		error("%s: provider %s returned no slots", __func__,
++		debug("%s: provider %s returned no slots", __func__,
 -		    provider_id);
 +		    provider_module);
  		ret = -SSH_PKCS11_ERR_NO_SLOTS;
