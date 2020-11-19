@@ -199,6 +199,8 @@ Patch966: openssh-8.2p1-x11-without-ipv6.patch
 Patch967: openssh-8.4p1-ssh-copy-id.patch
 # https://bugzilla.mindrot.org/show_bug.cgi?id=3232
 Patch968: openssh-8.4p1-sandbox-seccomp.patch
+# https://bugzilla.mindrot.org/show_bug.cgi?id=3213
+Patch969: openssh-8.4p1-debian-compat.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -384,6 +386,7 @@ popd
 %patch966 -p1 -b .x11-ipv6
 %patch967 -p1 -b .ssh-copy-id
 %patch968 -p1 -b .seccomp
+%patch969 -p0 -b .debian
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
