@@ -60,7 +60,7 @@ diff -up openssh-7.4p1/contrib/gnome-ssh-askpass2.c.progress openssh-7.4p1/contr
  		if (prompt_type == PROMPT_ENTRY) {
 @@ -130,6 +145,22 @@ passphrase_dialog(char *message)
  			g_signal_connect(G_OBJECT(entry), "key_press_event",
- 			                 G_CALLBACK(check_none), dialog);
+ 			    G_CALLBACK(check_none), dialog);
  		}
 +
 +		hbox = gtk_hbox_new(FALSE, 0);
