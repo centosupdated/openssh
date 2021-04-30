@@ -656,7 +656,7 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
-* Mon Apr 19 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.6p1-1
+* Mon Apr 19 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.6p1-1 + 0.10.4-3
 - New upstream release (#1950819)
 - ssh-keygen printing fingerprint issue with Windows keys (#1901518)
 - sshd provides PAM an incorrect error code (#1879503)
