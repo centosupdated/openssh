@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 7
+%global openssh_rel 8
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -239,6 +239,8 @@ Patch973: openssh-8.0p1-sftp-timespeccmp.patch
 Patch974: openssh-8.0p1-keygen-strip-doseol.patch
 # sshd provides PAM an incorrect error code (#1879503)
 Patch975: openssh-8.0p1-preserve-pam-errors.patch
+# ssh incorrectly restores the blocking mode on standard output (#1942901)
+Patch976: openssh-8.0p1-restore-nonblock.patch
 
 License: BSD
 Group: Applications/Internet
@@ -461,6 +463,7 @@ popd
 %patch973 -p1 -b .sftp-timespeccmp
 %patch974 -p1 -b .keygen-strip-doseol
 %patch975 -p1 -b .preserve-pam-errors
+%patch976 -p1 -b .restore-nonblock
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -752,6 +755,9 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Mon Apr 26 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-8
+- ssh doesn't restore the blocking mode on standard output (#1942901)
+
 * Fri Apr 09 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-7 + 0.10.3-7
 - SFTP sort upon the modification time (#1909988)
 - ssh-keygen printing fingerprint issue with Windows keys (#1901518)
