@@ -658,6 +658,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Thu May 06 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.6p1-1 + 0.10.4-3
 - New upstream release (#1952957)
+- GSS KEX broken beginning with (GSI-)OpenSSH 8.0p1 (#1957306)
 
 * Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 8.5p1-3.1
 - Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
