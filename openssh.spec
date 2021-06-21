@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.6p1
-%global openssh_rel 5
+%global openssh_rel 6
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 3
 
@@ -658,6 +658,9 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Mon Jun 21 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.6p1-6
+- rebuilt
+
 * Wed Jun 16 2021 Mohan Boddu <mboddu@redhat.com> - 8.6p1-5.1
 - Rebuilt for RHEL 9 BETA for openssl 3.0
   Related: rhbz#1971065
