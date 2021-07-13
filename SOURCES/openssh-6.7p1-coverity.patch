@@ -1,31 +1,29 @@
 diff -up openssh-8.0p1/channels.c.coverity openssh-8.0p1/channels.c
---- openssh-8.0p1/channels.c.coverity	2021-04-26 11:49:58.725597484 +0200
-+++ openssh-8.0p1/channels.c	2021-04-26 12:03:17.756004774 +0200
-@@ -338,17 +338,17 @@ channel_register_fds(struct ssh *ssh, Ch
- 	c->wfd_isatty = is_tty || isatty(c->wfd);
- #endif
- 
--	if (rfd != -1) {
-+	if (rfd >= 0) {
- 		if ((fcntl(rfd, F_GETFL) & O_NONBLOCK) == 0)
- 			c->nonblock |= NEED_RESTORE_STDIN_NONBLOCK;
- 		channel_register_fd(ssh, rfd, nonblock);
- 	}
--	if (wfd != -1 && wfd != rfd) {
-+	if (wfd >= 0 && wfd != rfd) {
- 		if ((fcntl(wfd, F_GETFL) & O_NONBLOCK) == 0)
- 			c->nonblock |= NEED_RESTORE_STDOUT_NONBLOCK;
- 		channel_register_fd(ssh, wfd, nonblock);
- 	}
--	if (efd != -1 && efd != rfd && efd != wfd) {
-+	if (efd >= 0 && efd != rfd && efd != wfd) {
- 		if ((fcntl(efd, F_GETFL) & O_NONBLOCK) == 0)
- 			c->nonblock |= NEED_RESTORE_STDERR_NONBLOCK;
- 		channel_register_fd(ssh, efd, nonblock);
-diff -up openssh-7.4p1/monitor.c.coverity openssh-7.4p1/monitor.c
---- openssh-7.4p1/monitor.c.coverity	2016-12-23 16:40:26.888788688 +0100
-+++ openssh-7.4p1/monitor.c	2016-12-23 16:40:26.900788691 +0100
-@@ -411,7 +411,7 @@ monitor_child_preauth(Authctxt *_authctx
+--- openssh-8.0p1/channels.c.coverity	2021-06-21 10:59:17.297473319 +0200
++++ openssh-8.0p1/channels.c	2021-06-21 11:11:32.467290400 +0200
+@@ -341,15 +341,15 @@ channel_register_fds(struct ssh *ssh, Ch
+ 		 * restore their blocking state on exit to avoid interfering
+ 		 * with other programs that follow.
+ 		 */
+-		if (rfd != -1 && !isatty(rfd) && fcntl(rfd, F_GETFL) == 0) {
++		if (rfd >= 0 && !isatty(rfd) && fcntl(rfd, F_GETFL) == 0) {
+ 			c->restore_block |= CHANNEL_RESTORE_RFD;
+ 			set_nonblock(rfd);
+ 		}
+-		if (wfd != -1 && !isatty(wfd) && fcntl(wfd, F_GETFL) == 0) {
++		if (wfd >= 0 && !isatty(wfd) && fcntl(wfd, F_GETFL) == 0) {
+ 			c->restore_block |= CHANNEL_RESTORE_WFD;
+ 			set_nonblock(wfd);
+ 		}
+-		if (efd != -1 && !isatty(efd) && fcntl(efd, F_GETFL) == 0) {
++		if (efd >= 0 && !isatty(efd) && fcntl(efd, F_GETFL) == 0) {
+ 			c->restore_block |= CHANNEL_RESTORE_EFD;
+ 			set_nonblock(efd);
+ 		}
+diff -up openssh-8.0p1/monitor.c.coverity openssh-8.0p1/monitor.c
+--- openssh-8.0p1/monitor.c.coverity	2021-06-21 10:59:17.282473202 +0200
++++ openssh-8.0p1/monitor.c	2021-06-21 10:59:17.297473319 +0200
+@@ -401,7 +401,7 @@ monitor_child_preauth(struct ssh *ssh, s
  	mm_get_keystate(ssh, pmonitor);
  
  	/* Drain any buffered messages from the child */

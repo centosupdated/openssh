@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 9
+%global openssh_rel 10
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -243,6 +243,8 @@ Patch975: openssh-8.0p1-preserve-pam-errors.patch
 Patch976: openssh-8.0p1-restore-nonblock.patch
 # CVE 2020-14145
 Patch977: openssh-8.0p1-cve-2020-14145.patch
+# sshd -T requires -C when "Match" is used in sshd_config (#1836277)
+Patch978: openssh-8.0p1-sshd_config.patch
 
 License: BSD
 Group: Applications/Internet
@@ -467,6 +469,7 @@ popd
 %patch975 -p1 -b .preserve-pam-errors
 %patch976 -p1 -b .restore-nonblock
 %patch977 -p1 -b .cve-2020-14145
+%patch978 -p1 -b .sshd_config
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -758,6 +761,9 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Mon Jun 21 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-10
+- sshd -T requires -C when "Match" is used in sshd_config (#1836277)
+
 * Wed Jun 02 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-9
 - CVE-2020-14145 openssh: Observable Discrepancy leading to an information
   leak in the algorithm negotiation (#1882252)
