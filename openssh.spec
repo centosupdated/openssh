@@ -193,6 +193,10 @@ Patch966: openssh-8.2p1-x11-without-ipv6.patch
 Patch974: openssh-8.0p1-keygen-strip-doseol.patch
 # sshd provides PAM an incorrect error code (#1879503)
 Patch975: openssh-8.0p1-preserve-pam-errors.patch
+# Use SFTP protocol by default for scp command
+Patch976: openssh-8.7p1-sftp-default-protocol.patch
+# Implement kill switch for SCP protocol
+Patch977: openssh-8.7p1-scp-kill-switch.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -368,6 +372,8 @@ popd
 %patch966 -p1 -b .x11-ipv6
 %patch974 -p1 -b .keygen-strip-doseol
 %patch975 -p1 -b .preserve-pam-errors
+%patch976 -p1 -b .sftp-by-default
+%patch977 -p1 -b .kill-scp
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -653,7 +659,10 @@ test -f %{sysconfig_anaconda} && \
 
 %changelog
 * Fri Sep 24 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-1 + 0.10.4-4
-- New upstream release (#2001002)
+- New upstream release
+- Switch to SFTP protocol in scp utility by default
+- Enable SCP protocol kill switch
+  Related: rhbz#2001002
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 8.6p1-7.1
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
