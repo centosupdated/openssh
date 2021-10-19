@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 2
+%global openssh_rel 3
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 4
 
@@ -661,6 +661,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Tue Oct 19 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-3
+- Disable locale forwarding in default configurations
+  Related: rhbz#2002734
+
 * Fri Oct 01 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-2
 - Upstream fix for CVE-2021-41617
   Related: rhbz#2008886
