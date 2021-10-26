@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 10
+%global openssh_rel 12
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -245,6 +245,14 @@ Patch976: openssh-8.0p1-restore-nonblock.patch
 Patch977: openssh-8.0p1-cve-2020-14145.patch
 # sshd -T requires -C when "Match" is used in sshd_config (#1836277)
 Patch978: openssh-8.0p1-sshd_config.patch
+# CVE-2021-41617
+Patch980: openssh-8.7p1-upstream-cve-2021-41617.patch
+# support sshd Include directive
+# upstream commits:
+# c2bd7f74b0e0f3a3ee9d19ac549e6ba89013abaf~1..677d0ece67634262b3b96c3cd6410b19f3a603b7
+# 8bdc3bb7cf4c82c3344cfcb82495a43406e87e83
+# 47adfdc07f4f8ea0064a1495500244de08d311ed~1..7af1e92cd289b7eaa9a683e9a6f2fddd98f37a01
+Patch981: openssh-8.0p1-sshd_include.patch
 
 License: BSD
 Group: Applications/Internet
@@ -470,6 +478,8 @@ popd
 %patch976 -p1 -b .restore-nonblock
 %patch977 -p1 -b .cve-2020-14145
 %patch978 -p1 -b .sshd_config
+%patch980 -p1 -b .cve-2021-41617
+%patch981 -p1 -b .sshdinclude
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -761,6 +771,12 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Oct 20 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-12
+- Add support for "Include" directive in sshd_config file (#1926103)
+
+* Fri Oct 01 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-11
+- CVE-2021-41617 upstream fix (#2008885)
+
 * Mon Jun 21 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-10
 - sshd -T requires -C when "Match" is used in sshd_config (#1836277)
 
