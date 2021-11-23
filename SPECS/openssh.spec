@@ -64,7 +64,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %define openssh_ver 7.4p1
-%define openssh_rel 21
+%define openssh_rel 22
 %define pam_ssh_agent_ver 0.10.3
 %define pam_ssh_agent_rel 2
 
@@ -254,6 +254,8 @@ Patch960: openssh-7.5p1-sftp-empty-files.patch
 Patch961: openssh-7.4p1-CVE-2018-15473.patch
 # invalidate supplemental group cache used by temporarily_use_uid() (#1619079)
 Patch962: openssh-7.4p1-uidswap.patch
+# CVE-2021-41617
+Patch978: openssh-8.7p1-upstream-cve-2021-41617.patch
 
 License: BSD
 Group: Applications/Internet
@@ -510,6 +512,7 @@ popd
 %patch960 -p1 -b .sftp-empty
 %patch961 -p1 -b .CVE-2018-15473
 %patch962 -p1 -b .uidswap
+%patch978 -p1 -b .cve-2021-41617
 
 %patch200 -p1 -b .audit
 %patch202 -p1 -b .audit-race
@@ -835,6 +838,10 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Thu Sep 30 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 7.4p1-22 + 0.10.3-2
+- avoid segfault in Kerberos cache cleanup (#1999263)
+- fix CVE-2021-41617 (#2008884)
+
 * Tue Jun 25 2019 Jakub Jelen <jjelen@redhat.com> - 7.4p1-21 + 0.10.3-2
 - Avoid double comma in the default cipher list in FIPS mode (#1722446)
 
