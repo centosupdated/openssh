@@ -687,6 +687,8 @@ test -f %{sysconfig_anaconda} && \
 * Wed Jun 29 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-9
 - Update minimize-sha1-use.patch to use upstream code
   Related: rhbz#2031868
+- Change product name from Fedora to RHEL in openssh-7.8p1-UsePAM-warning.patch
+  Resolves: rhbz#2064338
 
 * Mon Feb 21 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-8
 - Workaround for RHEL 8 incompatibility in scp utility in SFTP mode
