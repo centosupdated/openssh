@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 10
+%global openssh_rel 11
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 4
 
@@ -222,6 +222,10 @@ Patch983: openssh-8.7p1-evpgenkey.patch
 # 291721bc7c840d113a49518f3fca70e86248b8e8
 # 0fa33683223c76289470a954404047bc762be84c
 Patch1000: openssh-8.7p1-minimize-sha1-use.patch
+# Fix for scp clearing file when src and dest are the same (#2056884)
+# upstream commits:
+# 7b1cbcb7599d9f6a3bbad79d412604aa1203b5ee
+Patch1001: openssh-8.7p1-scp-clears-file.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -411,6 +415,7 @@ popd
 %patch700 -p1 -b .fips
 
 %patch1000 -p1 -b .minimize-sha1-use
+%patch1001 -p1 -b .scp-clears-file
 
 %patch100 -p1 -b .coverity
 
@@ -691,6 +696,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Mon Jul 11 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-11
+- Fix scp clearing file when src and dest are the same
+  Resolves: rhbz#2056884
+
 * Wed Jun 29 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-10
 - Set minimal value of RSA key length via configuration option
   Related: rhbz#2066882
