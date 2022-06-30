@@ -226,6 +226,10 @@ Patch1000: openssh-8.7p1-minimize-sha1-use.patch
 # upstream commits:
 # 7b1cbcb7599d9f6a3bbad79d412604aa1203b5ee
 Patch1001: openssh-8.7p1-scp-clears-file.patch
+# Add missing options from ssh_config into ssh manpage
+# upstream bug:
+# https://bugzilla.mindrot.org/show_bug.cgi?id=3455
+Patch1002: openssh-8.7p1-ssh-manpage.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -416,6 +420,7 @@ popd
 
 %patch1000 -p1 -b .minimize-sha1-use
 %patch1001 -p1 -b .scp-clears-file
+%patch1002 -p1 -b .ssh-manpage
 
 %patch100 -p1 -b .coverity
 
@@ -699,6 +704,8 @@ test -f %{sysconfig_anaconda} && \
 * Mon Jul 11 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-11
 - Fix scp clearing file when src and dest are the same
   Resolves: rhbz#2056884
+- Add missing options from ssh_config into ssh manpage
+  Resolves: rhbz#2033372
 
 * Wed Jun 29 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-10
 - Set minimal value of RSA key length via configuration option
