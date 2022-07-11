@@ -240,6 +240,12 @@ Patch1003: openssh-8.7p1-mem-leak.patch
 # upstream MR:
 # https://github.com/openssh-gsskex/openssh-gsskex/pull/21
 Patch1004: openssh-8.7p1-gssapi-auth.patch
+# Fix host-based authentication with rsa keys
+# upstream commits:
+# 7aa7b096cf2bafe2777085abdeed5ce00581f641
+# d9dbb5d9a0326e252d3c7bc13beb9c2434f59409
+# fdb1d58d0d3888b042e5a500f6ce524486aaf782
+Patch1005: openssh-8.7p1-host-based-auth.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -433,6 +439,7 @@ popd
 %patch1002 -p1 -b .ssh-manpage
 %patch1003 -p1 -b .mem-leak
 %patch1004 -p1 -b .gssapi-auth
+%patch1005 -p1 -b .host-based-auth
 
 %patch100 -p1 -b .coverity
 
@@ -722,6 +729,8 @@ test -f %{sysconfig_anaconda} && \
   Related: rhbz#2068423
 - Fix gssapi authentication failures
   Resolves: rhbz#2091023
+- Fix host-based authentication with rsa keys
+  Resolves: rhbz#2088916
 
 * Wed Jun 29 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-10
 - Set minimal value of RSA key length via configuration option
