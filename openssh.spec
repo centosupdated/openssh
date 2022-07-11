@@ -230,6 +230,12 @@ Patch1001: openssh-8.7p1-scp-clears-file.patch
 # upstream bug:
 # https://bugzilla.mindrot.org/show_bug.cgi?id=3455
 Patch1002: openssh-8.7p1-ssh-manpage.patch
+# Always return allocated strings from the kex filtering so that we can free them
+# upstream commits:
+# 486c4dc3b83b4b67d663fb0fa62bc24138ec3946
+# 6c31ba10e97b6953c4f325f526f3e846dfea647a
+# 322964f8f2e9c321e77ebae1e4d2cd0ccc5c5a0b
+Patch1003: openssh-8.7p1-mem-leak.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -421,6 +427,7 @@ popd
 %patch1000 -p1 -b .minimize-sha1-use
 %patch1001 -p1 -b .scp-clears-file
 %patch1002 -p1 -b .ssh-manpage
+%patch1003 -p1 -b .mem-leak
 
 %patch100 -p1 -b .coverity
 
@@ -706,6 +713,8 @@ test -f %{sysconfig_anaconda} && \
   Resolves: rhbz#2056884
 - Add missing options from ssh_config into ssh manpage
   Resolves: rhbz#2033372
+- Fix several memory leaks
+  Related: rhbz#2068423
 
 * Wed Jun 29 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-10
 - Set minimal value of RSA key length via configuration option
