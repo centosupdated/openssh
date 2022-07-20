@@ -52,7 +52,7 @@
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
 %global openssh_rel 19
-%global hyperscale_rel 1
+%global hyperscale_rel 2
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -254,6 +254,9 @@ Patch1005: openssh-8.7p1-host-based-auth.patch
 # https://github.com/openssh/openssh-portable/pull/323
 Patch1006: openssh-8.7p1-negotiate-supported-algs.patch
 
+# c9s specific logic factored out of openssh-7.7p1-fips.patch
+Patch2000: openssh-7.7p1-fips-warning.patch
+
 License: BSD
 Requires: /sbin/nologin
 
@@ -443,9 +446,10 @@ popd
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
+%patch700 -p1 -b .fips
 %if 0%{?rhel} > 8
 # This patch is based onto evpgenrsa and doesn't apply cleanly without it
-%patch700 -p1 -b .fips
+%patch2000 -p1 -b .fips-warning
 %endif
 
 %patch1000 -p1 -b .minimize-sha1-use
@@ -735,6 +739,9 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Wed Jul 20 2022 Davide Cavalca <dcavalca@centosproject.org> - 8.7p1-19.2 + 0.10.4-5.2
+- Refactor and reinstate FIPS patch for el8
+
 * Wed Jul 20 2022 Davide Cavalca <dcavalca@centosproject.org> - 8.7p1-19.1 + 0.10.4-5.1
 - Make it build on el8 as well for Hyperscale
 
