@@ -2,14 +2,14 @@ diff -up openssh-8.8p1/regress/hostkey-agent.sh.redhat openssh-8.8p1/regress/hos
 --- openssh-8.8p1/regress/hostkey-agent.sh.redhat	2022-08-10 15:54:42.084777662 +0200
 +++ openssh-8.8p1/regress/hostkey-agent.sh	2022-08-10 17:01:25.651269994 +0200
 @@ -36,6 +36,8 @@ unset SSH_AUTH_SOCK
+ unset SSH_AUTH_SOCK
  
- for ps in yes; do
- 	for k in $SSH_ACCEPTED_KEYTYPES ; do
-+		[ "$k" == "ssh-rsa" ] && continue
-+		[ "$k" == "ssh-dss" ] && continue
- 		verbose "key type $k privsep=$ps"
- 		cp $OBJ/sshd_proxy.orig $OBJ/sshd_proxy
- 		echo "UsePrivilegeSeparation $ps" >> $OBJ/sshd_proxy
+ for k in $SSH_ACCEPTED_KEYTYPES ; do
++	[ "$k" == "ssh-rsa" ] && continue
++	[ "$k" == "ssh-dss" ] && continue
+	verbose "key type $k"
+	cp $OBJ/sshd_proxy.orig $OBJ/sshd_proxy
+	echo "HostKeyAlgorithms $k" >> $OBJ/sshd_proxy
 diff -up openssh-8.8p1/regress/hostkey-rotate.sh.redhat openssh-8.8p1/regress/hostkey-rotate.sh
 --- openssh-8.8p1/regress/hostkey-rotate.sh.redhat	2022-08-10 16:57:12.720029146 +0200
 +++ openssh-8.8p1/regress/hostkey-rotate.sh	2022-08-10 17:15:48.274923865 +0200
