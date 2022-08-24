@@ -7,7 +7,7 @@
 
 # Useful development mode for porting patches from
 # a different release
-%global use_quilt 0
+%global use_quilt 1
 
 %global _hardened_build 1
 
@@ -81,6 +81,9 @@ Source12: sshd-keygen@.service
 Source13: sshd-keygen
 Source15: sshd-keygen.target
 Source16: ssh-agent.service
+%if 0%{facebook} && 0%{use_quilt}
+Source17: series
+%endif
 
 #https://bugzilla.mindrot.org/show_bug.cgi?id=2581
 Patch100: openssh-6.7p1-coverity.patch
@@ -261,33 +264,33 @@ Patch1006: openssh-8.7p1-negotiate-supported-algs.patch
 # c9s specific logic factored out of openssh-7.7p1-fips.patch
 Patch2000: openssh-7.7p1-fips-warning.patch
 
-%if %{facebook} && !%{use_quilt}
+%if 0%{facebook} && !0%{use_quilt}
 # Add a unique log session identifier to output messages for
 # each sshd process and its children.
-Patch2010: fbpatches/fb87_log_session_id.patch
+Patch2010: fb87_log_session_id.patch
 # Add structured logging
-Patch2011: fbpatches/fb87_slog.patch
+Patch2011: fb87_slog.patch
 # Add a log entry when a session is started over a local forward port.
-Patch2012: fbpatches/fb87_log_port_forwards.patch
+Patch2012: fb87_log_port_forwards.patch
 # Add a log line when a session is started over a reverse port forward.
-Patch2013: fbpatches/fb87_070_logging_reverse_port_forward.patch
+Patch2013: fb87_070_logging_reverse_port_forward.patch
 # Increase ssh cert max principals from 256 to 1024.
-Patch2014: fbpatches/fb87_810_increase_ssh_cert_max_principals.patch
+Patch2014: fb87_810_increase_ssh_cert_max_principals.patch
 # Output a line in the logs showing the command run, or shell request
 # and the user.
-Patch2015: fbpatches/fb87_090_logging_shell_cmd_pty.patch
+Patch2015: fb87_090_logging_shell_cmd_pty.patch
 # Output a line in the logs showing which principal was matched when
 # certificate authentication was used.
-Patch2016: fbpatches/fb87_080_logging_certificates.patch
+Patch2016: fb87_080_logging_certificates.patch
 # Add verbose logging for setting env variables.
-Patch2017: fbpatches/fb87_log_accept_env.patch
+Patch2017: fb87_log_accept_env.patch
 # Set an environment variable SSH_CERT_PRINCIPALS in the child process
 # to be the full principal list of a user's SSH certificate when forced
 # ommand is present and the user is authenticated by the certificate.
-Patch2018: fbpatches/fb87_pass_principals_to_child.patch
+Patch2018: fb87_pass_principals_to_child.patch
 # Log extra authenticaton informatino to the auth_info structured
 # logging field, and add tests for pubkey and cert auth.
-Patch2019: fbpatches/fb87_log_auth_info.patch
+Patch2019: fb87_log_auth_info.patch
 %endif
 
 License: BSD
@@ -495,7 +498,7 @@ popd
 
 %patch100 -p1 -b .coverity
 
-%if %{facebook} && !%{use_quilt}
+%if 0%{facebook} && !0%{use_quilt}
 %patch2010 -p1 -b .log_session_id
 %patch2011 -p1 -b .slog
 %patch2012 -p1 -b .log_port_forwards
@@ -508,8 +511,8 @@ popd
 %patch2019 -p1 -b .log_auth_info
 %endif
 
-%if %{facebook} && %{use_quilt}
-ln -sf ../../fbpatches patches
+%if 0%{facebook} && 0%{use_quilt}
+ln -sf %{_sourcedir} patches
 quilt push -a
 %endif
 
