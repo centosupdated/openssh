@@ -57,18 +57,13 @@
 %global openssh_ver 8.7p1
 %global openssh_rel 19
 %global hyperscale_rel 3
-%global facebook_rel fb1
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
 Version: %{openssh_ver}
-%if %{facebook}
-Release: %{openssh_rel}.%{facebook_rel}%{?dist}
-%else
 Release: %{openssh_rel}.%{hyperscale_rel}%{?dist}
-%endif
 URL: http://www.openssh.com/portable.html
 #URL1: https://github.com/jbeverly/pam_ssh_agent_auth/
 Source0: ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
