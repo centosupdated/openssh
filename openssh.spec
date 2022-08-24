@@ -1,4 +1,3 @@
-%global facebook 1
 %global facebook_dev 0
 
 # Do we want SELinux & Audit
