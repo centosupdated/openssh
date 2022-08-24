@@ -338,6 +338,10 @@ BuildRequires: xauth
 # for tarball signature verification
 BuildRequires: gnupg2
 
+%if 0%{?facebook} && 0%{?use_quilt}
+BuildRequires: quilt
+%endif
+
 %package clients
 Summary: An open source SSH client applications
 Requires: openssh = %{version}-%{release}
