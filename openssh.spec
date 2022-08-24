@@ -1,3 +1,6 @@
+%global facebook 1
+%global facebook_dev 0
+
 # Do we want SELinux & Audit
 %if 0%{?!noselinux:1}
 %global WITH_SELINUX 1
@@ -53,13 +56,18 @@
 %global openssh_ver 8.7p1
 %global openssh_rel 19
 %global hyperscale_rel 2
+%global facebook_rel fb1
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
 Version: %{openssh_ver}
+%if %{facebook}
+Release: %{openssh_rel}.%{facebook_rel}%{?dist}
+%else
 Release: %{openssh_rel}.%{hyperscale_rel}%{?dist}
+%endif
 URL: http://www.openssh.com/portable.html
 #URL1: https://github.com/jbeverly/pam_ssh_agent_auth/
 Source0: ftp://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -256,6 +264,19 @@ Patch1006: openssh-8.7p1-negotiate-supported-algs.patch
 
 # c9s specific logic factored out of openssh-7.7p1-fips.patch
 Patch2000: openssh-7.7p1-fips-warning.patch
+
+%if %{facebook} && !%{facebook_dev}
+Patch2010: fbpatches/fb87_log_session_id.patch
+Patch2011: fbpatches/fb87_slog.patch
+Patch2012: fbpatches/fb87_log_port_forwards.patch
+Patch2013: fbpatches/fb87_070_logging_reverse_port_forward.patch
+Patch2014: fbpatches/fb87_810_increase_ssh_cert_max_principals.patch
+Patch2015: fbpatches/fb87_090_logging_shell_cmd_pty.patch
+Patch2016: fbpatches/fb87_080_logging_certificates.patch
+Patch2017: fbpatches/fb87_log_accept_env.patch
+Patch2018: fbpatches/fb87_pass_principals_to_child.patch
+Patch2019: fbpatches/fb87_log_auth_info.patch
+%endif
 
 License: BSD
 Requires: /sbin/nologin
@@ -461,6 +482,24 @@ popd
 %patch1006 -p1 -b .negotiate-supported-algs
 
 %patch100 -p1 -b .coverity
+
+%if %{facebook} && !%{facebook_dev}
+%patch2010 -p1 -b log_session_id
+%patch2011 -p1 -b slog
+%patch2012 -p1 -b log_port_forwards
+%patch2013 -p1 -b logging_reverse_port_forward
+%patch2014 -p1 -b increase_ssh_cert_max_principals
+%patch2015 -p1 -b logging_shell_cmd_pty
+%patch2016 -p1 -b logging_certificates
+%patch2017 -p1 -b log_accept_env
+%patch2018 -p1 -b pass_principals_to_child
+%patch2019 -p1 -b log_auth_info
+%endif
+
+%if %{facebook} && %{facebook_dev}
+ln -sf ../../fbpatches patches
+quilt push -a
+%endif
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
