@@ -7,7 +7,7 @@
 
 # Useful development mode for porting patches from
 # a different release
-%global use_quilt 0
+%global use_quilt 1
 
 %global _hardened_build 1
 

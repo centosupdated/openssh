@@ -671,7 +671,7 @@ Index: b/servconf.c
  		break;
  
 +	case sLogFormatPrefix:
-+		arg = strdelim(&str);
++		arg = argv_next(&ac, &av);
 +		if (!arg || *arg == '\0') {
 +			fatal("%.200s line %d: invalid log format prefix",
 +			    filename, linenum);
@@ -680,7 +680,7 @@ Index: b/servconf.c
 +		break;
 +
 +	case sLogFormatKeys:
-+		while ((arg = strdelim(&str)) && *arg != '\0') {
++		while ((arg = argv_next(&ac, &av)) && *arg != '\0') {
 +			if (options->num_log_format_keys >= MAX_LOGFORMAT_KEYS)
 +				fatal("%s line %d: too long format keys.",
 +				    filename, linenum);
