@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 8
+%global openssh_rel 10
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 4
 
@@ -214,6 +214,10 @@ Patch980: openssh-8.7p1-sftpscp-dir-create.patch
 Patch981: openssh-8.7p1-recursive-scp.patch
 
 Patch1000: openssh-8.7p1-minimize-sha1-use.patch
+# Fix for scp clearing file when src and dest are the same (#2108409)
+# upstream commits:
+# 7b1cbcb7599d9f6a3bbad79d412604aa1203b5ee
+Patch1001: openssh-8.7p1-scp-clears-file.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -401,6 +405,7 @@ popd
 %patch700 -p1 -b .fips
 
 %patch1000 -p1 -b .minsha1
+%patch1001 -p1 -b .scp-clears-file
 
 %patch100 -p1 -b .coverity
 
@@ -681,6 +686,14 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Tue Jul 26 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-10
+- Fix openssh-8.7p1-scp-clears-file.patch
+  Related: rhbz#2108409
+
+* Thu Jul 21 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-9
+- Fix scp clearing file when src and dest are the same
+  Resolves: rhbz#2108409
+
 * Mon Feb 21 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-8
 - Workaround for RHEL 8 incompatibility in scp utility in SFTP mode
   Related: rhbz#2038854

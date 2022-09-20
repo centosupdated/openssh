@@ -405,7 +405,7 @@ diff -up openssh-7.4p1/sftp.c.coverity openssh-7.4p1/sftp.c
  
  	_exit(1);
 @@ -762,6 +762,8 @@ process_put(struct sftp_conn *conn, cons
- 			    fflag || global_fflag) == -1)
+ 			    fflag || global_fflag, 0) == -1)
  				err = -1;
  		}
 +		free(abs_dst);
