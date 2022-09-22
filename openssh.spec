@@ -800,10 +800,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
-* Wed Sep 21 2022 Raymond Colebaugh <raymondcolebaugh@gmail.com> 8.7p1-22.4 + 0.10.4-5.3
+* Wed Sep 21 2022 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 8.7p1-22.4 + 0.10.4-5.4
 - Merge new changes from upstream
 
-* Wed Aug 24 2022 Kent Peacock <kentp@fb.com> 8.7p1-19.3 + 0.10.4-5.3
+* Wed Aug 24 2022 Kent Peacock <kentp@fb.com> - 8.7p1-19.3 + 0.10.4-5.3
 - Set up local developer strategy using quilt and incorporate Meta patches
 
 * Tue Aug 16 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-22
