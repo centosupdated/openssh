@@ -66,7 +66,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.0p1
-%global openssh_rel 13
+%global openssh_rel 16
 %global pam_ssh_agent_ver 0.10.3
 %global pam_ssh_agent_rel 7
 
@@ -257,6 +257,21 @@ Patch981: openssh-8.0p1-sshd_include.patch
 # upstream commit:
 # 69334996ae203c51c70bf01d414c918a44618f8e
 Patch982: openssh-8.0p1-client_alive_count_max.patch
+# add a local implementation of BSD realpath() for sftp-server
+# use ahead of OpenBSD's realpath changing to match POSIX
+# upstream commits:
+# 569b650f93b561c09c655f83f128e1dfffe74101
+# 53a6ebf1445a857f5e487b18ee5e5830a9575149
+# 5428b0d239f6b516c81d1dd15aa9fe9e60af75d4
+Patch983: openssh-8.0p1-sftp-realpath.patch
+# include caveat for crypto-policy in sshd manpage (#2044354)
+Patch984: openssh-8.0p1-crypto-policy-doc.patch
+# minimize the use of SHA1 as a proof of possession for RSA key (#2093897)
+# upstream commits:
+# 291721bc7c840d113a49518f3fca70e86248b8e8
+# 0fa33683223c76289470a954404047bc762be84c
+# f8df0413f0a057b6a3d3dd7bd8bc7c5d80911d3a
+Patch985: openssh-8.7p1-minimize-sha1-use.patch
 
 License: BSD
 Group: Applications/Internet
@@ -485,6 +500,9 @@ popd
 %patch980 -p1 -b .cve-2021-41617
 %patch981 -p1 -b .sshdinclude
 %patch982 -p1 -b .client_alive_count_max
+%patch983 -p1 -b .sftp-realpath
+%patch984 -p1 -b .crypto-policy-doc
+%patch985 -p1 -b .minimize-sha1-use
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
@@ -776,6 +794,20 @@ getent passwd sshd >/dev/null || \
 %endif
 
 %changelog
+* Wed Jun 29 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.0p1-16
+- Omit client side from minimize-sha1-use.patch to prevent regression (#2093897)
+
+* Thu Jun 23 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.0p1-15
+- Fix new issues found by static analyzers
+
+* Wed Jun 01 2022 Zoltan Fridrich <zfridric@redhat.com> - 8.0p1-14
+- Upstream: add a local implementation of BSD realpath() for sftp-server (#2064249)
+- Change product name from Fedora to RHEL in openssh-7.8p1-UsePAM-warning.patch (#1953807)
+- Include caveat for crypto-policy in sshd manpage (#2044354)
+- Change log level of FIPS specific log message to verbose (#2050511)
+- Clarify force_file_perms (-m) documentation in sftp-server manpage (#1862504)
+- Minimize the use of SHA1 as a proof of possession for RSA key (#2093897)
+
 * Tue Oct 26 2021 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.0p1-13
 - Upstream: ClientAliveCountMax=0 disable the connection killing behaviour (#2015828)
 

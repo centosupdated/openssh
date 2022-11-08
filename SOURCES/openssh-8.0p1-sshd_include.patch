@@ -779,7 +779,7 @@ diff -up openssh-8.0p1/sshd.c.sshdinclude openssh-8.0p1/sshd.c
 -	    cfg, NULL);
 +	    cfg, &includes, NULL);
  
- 	/* 'UsePAM no' is not supported in Fedora */
+ 	/* 'UsePAM no' is not supported in RHEL */
  	if (! options.use_pam)
 @@ -1946,7 +1978,7 @@ main(int ac, char **av)
  		if (connection_info == NULL)
