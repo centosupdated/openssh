@@ -25,14 +25,12 @@ set -eu -o pipefail
 # sshd: no hostkeys available -- exiting.
 #
 output="$(sshd -T 2>&1 || true)" # expected to fail
-if grep -q "sshd: no hostkeys available" <<< "$output"; then
-    while read line; do
-        if [[ $line =~ ^Permissions\ [0-9]+\ for\ \'(.*)\'\ are\ too\ open. ]]; then
-            keyfile=${BASH_REMATCH[1]}
-            echo $line
-            echo -e "\t-> changing permissions on $keyfile"
-            chmod --verbose g-r $keyfile
-            chown --verbose root:root $keyfile
-        fi
-    done <<< "$output"
-fi
+while read line; do
+    if [[ $line =~ ^Permissions\ [0-9]+\ for\ \'(.*)\'\ are\ too\ open. ]]; then
+        keyfile=${BASH_REMATCH[1]}
+        echo $line
+        echo -e "\t-> changing permissions on $keyfile"
+        chmod --verbose g-r $keyfile
+        chown --verbose root:root $keyfile
+    fi
+done <<< "$output"
