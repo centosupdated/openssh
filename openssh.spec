@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 28
+%global openssh_rel 29
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -261,6 +261,10 @@ Patch1005: openssh-8.7p1-host-based-auth.patch
 Patch1006: openssh-8.7p1-negotiate-supported-algs.patch
 # 
 Patch1007: openssh-8.7p1-nohostsha1proof.patch
+# CVE-2023-25136
+# upstream 12da7823336434a403f25c7cc0c2c6aed0737a35
+# to fix 1005
+Patch1008: openssh-8.7p1-CVE-2023-25136.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -470,6 +474,7 @@ popd
 %patch100 -p1 -b .coverity
 
 %patch1007 -p1 -b .sshrsacheck
+%patch1008 -p1 -b .cve-2023-25136
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -756,6 +761,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Thu Apr 06 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-29
+- Resolve possible self-DoS with some clients
+  Resolves: rhbz#2186473
+
 * Thu Jan 12 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-28
 - Do not try to use SHA1 for host key ownership proof when we don't support it server-side
   Resolves: rhbz#2088750
