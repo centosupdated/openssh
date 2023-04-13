@@ -47,7 +47,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 9.0p1
-%global openssh_rel 15
+%global openssh_rel 16
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 8
 
@@ -242,6 +242,10 @@ Patch1008: openssh-configure-c99-2.patch
 Patch1009: openssh-configure-c99-3.patch
 
 Patch1010: openssh-8.7p1-CVE-2023-25136.patch
+
+Patch1011: openssh-9.0p1-evp-fips-sign.patch
+Patch1012: openssh-9.0p1-evp-fips-dh.patch
+Patch1013: openssh-9.0p1-evp-fips-ecdh.patch
 
 # downstream only
 # we skip some ssh-rsa/ssh-dss tests to make native test suite pass
@@ -453,6 +457,10 @@ popd
 %patch1008 -p1 -b .configure-c99-2
 %patch1009 -p1 -b .configure-c99-3
 %patch1010 -p1 -b .cve-2023-25136
+
+%patch1011 -p1 -b .evp-fips-sign
+%patch1012 -p1 -b .evp-fips-dh
+%patch1013 -p1 -b .evp-fips-ecdh
 
 #%patch1100 -p1 -b .skipsshrsadsstests
 
@@ -762,6 +770,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Thu Apr 13 2023 Norbert Pocs <npocs@redhat.com> - 9.0p1-16
+- Make the sign, dh, ecdh processes FIPS compliant by adopting to
+  openssl 3.0
+
 * Thu Apr 13 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.0p1-15
 - Fix self-DoS
   Resolves: CVE-2023-25136
