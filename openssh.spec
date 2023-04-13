@@ -771,6 +771,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Wed May 24 2023 Norbert Pocs <npocs@redhat.com> - 9.0p1-18
 - Fix pkcs11 issue with the recent changes
+- Add support for 'serial' in PKCS#11 URI
 
 * Fri Apr 14 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.0p1-17
 - In case when sha1 signatures are not supported, fallback to sha2 in hostproof
