@@ -441,6 +441,7 @@ popd
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
+%patch202 -p1 -b .audit-log
 %patch700 -p1 -b .fips
 
 %patch1001 -p1 -b .scp-clears-file
@@ -768,6 +769,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Fri Apr 14 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.0p1-17
 - In case when sha1 signatures are not supported, fallback to sha2 in hostproof
+- Audit logging patch was not applied (rhbz#2177471)
 
 * Thu Apr 13 2023 Norbert Pocs <npocs@redhat.com> - 9.0p1-16
 - Make the sign, dh, ecdh processes FIPS compliant by adopting to
