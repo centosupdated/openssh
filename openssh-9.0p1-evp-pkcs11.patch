@@ -20,13 +20,13 @@ diff --color -ru -x regress -x autom4te.cache -x '*.o' -x '*.lo' -x Makefile -x 
 +	}
 +#endif
  	ret = sshkey_calculate_signature(pkey, hash_alg, &sigb, &len, data,
- 	    datalen);
+ 	    dlen);
  	EVP_PKEY_free(pkey);
 diff --color -ru -x regress -x autom4te.cache -x '*.o' -x '*.lo' -x Makefile -x config.status -x configure~ -x configure.ac openssh-9.0p1/sshkey.h openssh-9.0p1-patched/sshkey.h
 --- openssh-9.0p1/sshkey.h	2023-05-24 08:54:03.926443958 +0200
 +++ openssh-9.0p1-patched/sshkey.h	2023-05-24 08:57:22.930642788 +0200
 @@ -340,6 +340,10 @@
-     const u_char *data, size_t datalen, u_int compat);
+ #endif
  #endif
  
 +#ifdef ENABLE_PKCS11
