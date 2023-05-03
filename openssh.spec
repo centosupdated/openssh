@@ -266,6 +266,11 @@ Patch1007: openssh-8.7p1-nohostsha1proof.patch
 # to fix 1005
 Patch1008: openssh-8.7p1-CVE-2023-25136.patch
 
+# fips compliance for signing, dh, ecdh
+Patch1009: openssh-8.7p1-evp-fips-compl-sign.patch
+Patch1010: openssh-8.7p1-evp-fips-compl-dh.patch
+Patch1011: openssh-8.7p1-evp-fips-compl-ecdh.patch
+
 License: BSD
 Requires: /sbin/nologin
 
@@ -475,6 +480,10 @@ popd
 
 %patch1007 -p1 -b .sshrsacheck
 %patch1008 -p1 -b .cve-2023-25136
+
+%patch1009 -p1 -b .evp_fips_sign
+%patch1010 -p1 -b .evp_fips_dh
+%patch1011 -p1 -b .evp_fips_ecdh
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -776,6 +785,8 @@ test -f %{sysconfig_anaconda} && \
   (file sshconnect2.c).
 - We skip dss-related tests (they don't work without SHA1).
   Resolves: rhbz#2070163
+- FIPS compliance efforts for dh, ecdh and signing
+  Resolves: rhbz#2091694
 
 * Thu Apr 06 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-29
 - Resolve possible self-DoS with some clients
