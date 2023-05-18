@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 31
+%global openssh_rel 32
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -270,6 +270,7 @@ Patch1008: openssh-8.7p1-CVE-2023-25136.patch
 Patch1009: openssh-8.7p1-evp-fips-compl-sign.patch
 Patch1010: openssh-8.7p1-evp-fips-compl-dh.patch
 Patch1011: openssh-8.7p1-evp-fips-compl-ecdh.patch
+Patch1012: openssh-8.7p1-evp-pkcs11.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -484,6 +485,7 @@ popd
 %patch1009 -p1 -b .evp_fips_sign
 %patch1010 -p1 -b .evp_fips_dh
 %patch1011 -p1 -b .evp_fips_ecdh
+%patch1012 -p1 -b .evp_pkcs11
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -770,6 +772,11 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Wed May 24 2023 Norbert Pocs <npocs@redhat.com> - 8.7p1-32
+- Fix pkcs11 issue with the recent changes
+- Delete unnecessary log messages from previous compl-dh patch
+- Resolves: rhbz#2207793
+
 * Tue May 16 2023 Norbert Pocs <npocs@redhat.com> - 8.7p1-31
 - Fix minor issues with openssh-8.7p1-evp-fips-compl-dh.patch:
 - Check return values
