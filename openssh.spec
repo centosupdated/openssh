@@ -272,6 +272,9 @@ Patch1010: openssh-8.7p1-evp-fips-compl-dh.patch
 Patch1011: openssh-8.7p1-evp-fips-compl-ecdh.patch
 Patch1012: openssh-8.7p1-evp-pkcs11.patch
 
+# clarify rhbz#2068423 on the man page of ssh_config
+Patch1013: openssh-8.7p1-man-hostkeyalgos.patch
+
 License: BSD
 Requires: /sbin/nologin
 
@@ -486,6 +489,8 @@ popd
 %patch1010 -p1 -b .evp_fips_dh
 %patch1011 -p1 -b .evp_fips_ecdh
 %patch1012 -p1 -b .evp_pkcs11
+
+%patch1013 -p1 -b .man-hostkeyalgos
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -775,7 +780,8 @@ test -f %{sysconfig_anaconda} && \
 * Wed May 24 2023 Norbert Pocs <npocs@redhat.com> - 8.7p1-32
 - Fix pkcs11 issue with the recent changes
 - Delete unnecessary log messages from previous compl-dh patch
-- Resolves: rhbz#2207793
+- Add ssh_config man page explanation on rhbz#2068423
+- Resolves: rhbz#2207793, rhbz#2209096
 
 * Tue May 16 2023 Norbert Pocs <npocs@redhat.com> - 8.7p1-31
 - Fix minor issues with openssh-8.7p1-evp-fips-compl-dh.patch:
