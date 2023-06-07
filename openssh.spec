@@ -183,7 +183,8 @@ Patch953: openssh-7.8p1-scp-ipv6.patch
 # Mention crypto-policies in manual pages (#1668325)
 Patch962: openssh-8.0p1-crypto-policies.patch
 # Use OpenSSL high-level API to produce and verify signatures (#1707485)
-Patch963: openssh-8.0p1-openssl-evp.patch
+# TODO fix the comment above ^
+Patch963: openssh-9.3p1-merged-openssl-evp.patch
 # Use OpenSSL KDF (#1631761)
 Patch964: openssh-8.0p1-openssl-kdf.patch
 # sk-dummy.so built with -fvisibility=hidden does not work
@@ -205,8 +206,6 @@ Patch977: openssh-8.7p1-scp-kill-switch.patch
 Patch981: openssh-8.7p1-recursive-scp.patch
 # https://github.com/djmdjm/openssh-wip/pull/13
 Patch982: openssh-8.7p1-minrsabits.patch
-# downstream only
-Patch983: openssh-8.7p1-evpgenkey.patch
 # downstream only, IBMCA tentative fix
 # From https://bugzilla.redhat.com/show_bug.cgi?id=1976202#c14
 Patch984: openssh-8.7p1-ibmca.patch
@@ -225,11 +224,9 @@ Patch1004: openssh-8.7p1-gssapi-auth.patch
 # https://github.com/openssh/openssh-portable/pull/323
 Patch1006: openssh-8.7p1-negotiate-supported-algs.patch
 
-Patch1011: openssh-9.0p1-evp-fips-sign.patch
 Patch1012: openssh-9.0p1-evp-fips-dh.patch
 Patch1013: openssh-9.0p1-evp-fips-ecdh.patch
 Patch1014: openssh-8.7p1-nohostsha1proof.patch
-Patch1015: openssh-9.0p1-evp-pkcs11.patch
 
 # clarify rhbz#2068423 on the man page of ssh_config
 Patch1016: openssh-9.0p1-man-hostkeyalgos.patch
@@ -421,7 +418,6 @@ popd
 
 %patch -P 981 -p1 -b .scp-sftpdirs
 %patch -P 982 -p1 -b .minrsabits
-%patch -P 983 -p1 -b .evpgenrsa
 %patch -P 984 -p1 -b .ibmca
 
 %patch -P 200 -p1 -b .audit
@@ -434,11 +430,9 @@ popd
 
 %patch -P 1006 -p1 -b .negotiate-supported-algs
 
-%patch -P 1011 -p1 -b .evp-fips-sign
 %patch -P 1012 -p1 -b .evp-fips-dh
 %patch -P 1013 -p1 -b .evp-fips-ecdh
 %patch -P 1014 -p1 -b .nosha1hostproof
-%patch -P 1015 -p1 -b .evp-pkcs11
 
 %patch -P 1016 -p1 -b .man-hostkeyalgos
 
@@ -750,6 +744,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Thu Jun 08 2023 Norbert Pocs <npocs@redhat.com> - 9.3p1-4
 - Fix deprecated %patchN syntax
+- Reduce the number of patches by merging related patches
 
 * Wed Jun 07 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.3p1-3
 - Fix DSS verification problem

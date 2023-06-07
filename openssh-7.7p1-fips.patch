@@ -415,10 +415,10 @@ diff -up openssh-8.6p1/sshd.c.fips openssh-8.6p1/sshd.c
 diff -up openssh-8.6p1/sshkey.c.fips openssh-8.6p1/sshkey.c
 --- openssh-8.6p1/sshkey.c.fips	2021-05-06 12:08:36.493926838 +0200
 +++ openssh-8.6p1/sshkey.c	2021-05-06 12:08:36.502926908 +0200
-@@ -34,6 +34,7 @@
- #include <openssl/evp.h>
- #include <openssl/err.h>
+@@ -36,6 +36,7 @@
  #include <openssl/pem.h>
+ #include <openssl/core_names.h>
+ #include <openssl/param_build.h>
 +#include <openssl/fips.h>
  #endif
  
@@ -540,10 +540,10 @@ diff -up openssh-8.6p1/ssh-keygen.c.fips openssh-8.6p1/ssh-keygen.c
 diff -up openssh-9.3p1/ssh-rsa.c.evpgenrsa openssh-9.3p1/ssh-rsa.c
 --- openssh-9.3p1/ssh-rsa.c.evpgenrsa	2022-06-30 15:14:58.200518353 +0200
 +++ openssh-9.3p1/ssh-rsa.c	2022-06-30 15:24:31.499641196 +0200
-@@ -31,6 +31,7 @@
- 
- #include <openssl/evp.h>
+@@ -33,6 +33,7 @@
  #include <openssl/err.h>
+ #include <openssl/core_names.h>
+ #include <openssl/param_build.h>
 +#include <openssl/fips.h>
  
  #include <stdarg.h>
