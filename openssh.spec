@@ -753,7 +753,6 @@ test -f %{sysconfig_anaconda} && \
 
 * Wed May 24 2023 Norbert Pocs <npocs@redhat.com> - 9.0p1-18
 - Fix pkcs11 issue with the recent changes
-- Add support for 'serial' in PKCS#11 URI
 - Clarify HostKeyAlgorithms relation with crypto-policies
 
 * Fri Apr 14 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.0p1-17
