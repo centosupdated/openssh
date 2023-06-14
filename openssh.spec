@@ -51,7 +51,7 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 32
+%global openssh_rel 33
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -274,6 +274,11 @@ Patch1012: openssh-8.7p1-evp-pkcs11.patch
 
 # clarify rhbz#2068423 on the man page of ssh_config
 Patch1013: openssh-8.7p1-man-hostkeyalgos.patch
+# upstream commits
+# ec1ddb72a146fd66d18df9cd423517453a5d8044
+# b98a42afb69d60891eb0488935990df6ee571c4
+# a00f59a645072e5f5a8d207af15916a7b23e2642
+Patch1014: openssh-8.7p1-UTC-time-parse.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -491,6 +496,7 @@ popd
 %patch1012 -p1 -b .evp_pkcs11
 
 %patch1013 -p1 -b .man-hostkeyalgos
+%patch1014 -p1 -b .utc_parse
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -777,6 +783,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Tue Jun 13 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-33
+- Allow specifying validity interval in UTC
+  Resolves: rhbz#2115043
+
 * Wed May 24 2023 Norbert Pocs <npocs@redhat.com> - 8.7p1-32
 - Fix pkcs11 issue with the recent changes
 - Delete unnecessary log messages from previous compl-dh patch
