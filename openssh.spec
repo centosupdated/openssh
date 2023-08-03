@@ -745,6 +745,7 @@ test -f %{sysconfig_anaconda} && \
 - Split including crypto-policies to a separate config (rhbz#1970566)
 - Disable forking of ssh-agent on startup (rhbz#2148555)
 - Remove sshd.socket unit (rhbz#2025716)
+- Minor optimization of ssh_krb5_kuserok (rhbz#2112501)
 
 * Tue Aug 01 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.3p1-7
 - Relax checks of OpenSSL version
