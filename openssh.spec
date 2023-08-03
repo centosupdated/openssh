@@ -746,6 +746,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Thu Aug 03 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.3p1-8
 - Split including crypto-policies to a separate config (rhbz#1970566)
+- Disable forking of ssh-agent on startup (rhbz#2148555)
 
 * Tue Aug 01 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.3p1-7
 - Relax checks of OpenSSL version
