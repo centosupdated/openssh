@@ -284,6 +284,8 @@ Patch1015: openssh-9.3p1-upstream-cve-2023-38408.patch
 Patch1016: openssh-9.3p1-openssl-compat.patch
 #upstream commit 01dbf3d46651b7d6ddf5e45d233839bbfffaeaec
 Patch1017: openssh-9.4p2-limit-delay.patch
+#upstream commit 1edb00c58f8a6875fad6a497aa2bacf37f9e6cd5
+Patch1018: openssh-9.6p1-CVE-2023-48795.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -505,6 +507,7 @@ popd
 %patch1015 -p1 -b .cve-2023-38408
 %patch1016 -p1 -b .openssl3compat
 %patch1017 -p1 -b .limitdelay
+%patch1018 -p1 -b .cve-2023-48795
 
 autoreconf
 pushd pam_ssh_agent_auth-pam_ssh_agent_auth-%{pam_ssh_agent_ver}
@@ -792,6 +795,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Wed Dec 20 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-36
+- Fix Terrapin attack
+  Resolves: CVE-2023-48795
+
 * Mon Oct 23 2023 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-35
 - Relax OpenSSH checks for OpenSSL version
   Resolves: RHEL-4734
