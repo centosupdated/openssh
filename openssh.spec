@@ -965,7 +965,7 @@ test -f %{sysconfig_anaconda} && \
 - Build fix after OpenSSL rebase
   Resolves: rhbz#2153626
 
-* Wed Sep 21 2022 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 8.7p1-24.5 + 0.10.4-5.5
+* Mon Oct 17 2022 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 8.7p1-24.5 + 0.10.4-5.5
 - Merge new changes from upstream
 
 * Fri Sep 23 2022 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-24
