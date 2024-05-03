@@ -11,32 +11,6 @@ Index: b/sshd.c
  				if (rexec_flag)
  					close(config_s[0]);
  				else {
-Index: b/auth-pam.c
-===================================================================
---- b.orig/auth-pam.c
-+++ b/auth-pam.c
-@@ -766,7 +766,20 @@ sshpam_init(struct ssh *ssh, Authctxt *a
- 		return (-1);
- 	}
- #endif
--	return (0);
-+	debug("PAM: setting PAM LOG_SESSION_ID to \"%s\"", get_log_session_id());
-+	{
-+		char log_session_id_env[HOST_NAME_MAX + 50];
-+		snprintf(log_session_id_env, sizeof(log_session_id_env),
-+				"LOG_SESSION_ID=%s", get_log_session_id());
-+		sshpam_err = pam_putenv(sshpam_handle, log_session_id_env);
-+		if (sshpam_err != PAM_SUCCESS) {
-+			pam_end(sshpam_handle, sshpam_err);
-+			sshpam_handle = NULL;
-+			return (-1);
-+		}
-+	}
-+
-+        return (0);
- }
- 
- static void
 Index: b/log.c
 ===================================================================
 --- b.orig/log.c
@@ -139,3 +113,18 @@ Index: b/log.h
  void	 sshlog(const char *, const char *, int, int,
      LogLevel, const char *, const char *, ...)
      __attribute__((format(printf, 7, 8)));
+Index: b/session.c
+===================================================================
+--- b.orig/session.c
++++ b/session.c
+@@ -1256,6 +1256,10 @@ do_setup_env(struct ssh *ssh, Session *s
+ 		child_set_env(&env, &envsize, "SSH_ORIGINAL_COMMAND",
+ 		    original_command);
+ 
++  /* set LOG_SESSION_ID for child */
++  child_set_env(&env, &envsize, "LOG_SESSION_ID", get_log_session_id());
++  debug("set LOG_SESION_ID to: %s", get_log_session_id());
++
+ 	if (debug_flag) {
+ 		/* dump the environment */
+ 		fprintf(stderr, "Environment:\n");

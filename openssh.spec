@@ -868,6 +868,10 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Fri May 3 2024 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 8.7p1-38.8 + 0.10.4-5.7
+- Merge "Add LOG_SESSION_ID for everyone" patch into fb87_log_session_id.patch,
+  update fb87_pass_principals_to_child.patch to account for this change
+
 * Mon Apr 15 2024 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 8.7p1-38.8 + 0.10.4-5.7
 - Disable openssh-6.6p1-keyperm.patch in hs+fb builds
 

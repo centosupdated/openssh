@@ -87,8 +87,8 @@ Index: b/session.c
 +		}
 +	}
  
- 	if (debug_flag) {
- 		/* dump the environment */
+   /* set LOG_SESSION_ID for child */
+   child_set_env(&env, &envsize, "LOG_SESSION_ID", get_log_session_id());
 Index: b/regress/cert-princ-env.sh
 ===================================================================
 --- /dev/null
