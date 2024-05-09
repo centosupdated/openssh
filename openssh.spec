@@ -744,6 +744,7 @@ test -f %{sysconfig_anaconda} && \
 %changelog
 * Thu May 09 2024 Zoltan Fridrich <zfridric@redhat.com> - 9.6p1-1.3
 - Correctly audit hostname and IP address (RHEL-22316)
+- Make default key sizes configurable in sshd-keygen (RHEL-26454)
 
 * Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 9.6p1-1.2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
