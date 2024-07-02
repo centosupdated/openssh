@@ -1,8 +1,6 @@
-Index: b/session.c
-===================================================================
---- b.orig/session.c
+--- a/session.c
 +++ b/session.c
-@@ -2206,7 +2206,7 @@ session_env_req(struct ssh *ssh, Session
+@@ -2210,7 +2210,7 @@ session_env_req(struct ssh *ssh, Session
  
  	for (i = 0; i < options.num_accept_env; i++) {
  		if (match_pattern(name, options.accept_env[i])) {
@@ -11,7 +9,7 @@ Index: b/session.c
  			s->env = xrecallocarray(s->env, s->num_env,
  			    s->num_env + 1, sizeof(*s->env));
  			s->env[s->num_env].name = name;
-@@ -2215,7 +2215,7 @@ session_env_req(struct ssh *ssh, Session
+@@ -2219,7 +2219,7 @@ session_env_req(struct ssh *ssh, Session
  			return (1);
  		}
  	}

@@ -1,6 +1,4 @@
-Index: b/serverloop.c
-===================================================================
---- b.orig/serverloop.c
+--- a/serverloop.c
 +++ b/serverloop.c
 @@ -433,6 +433,7 @@ server_request_direct_tcpip(struct ssh *
  	char *target = NULL, *originator = NULL;

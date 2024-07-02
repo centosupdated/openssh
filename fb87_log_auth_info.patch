@@ -1,6 +1,4 @@
-Index: b/regress/slog.sh
-===================================================================
---- b.orig/regress/slog.sh
+--- a/regress/slog.sh
 +++ b/regress/slog.sh
 @@ -1,41 +1,60 @@
  tid='structured log'
@@ -179,9 +177,7 @@ Index: b/regress/slog.sh
 +make_cert "$princ" "$keytype" "$serial"
 +test_auth_info "$keyfp" "$keytype" "$princ" "$serial"
 +test_cert_serial "$serial"
-Index: b/auth.c
-===================================================================
---- b.orig/auth.c
+--- a/auth.c
 +++ b/auth.c
 @@ -351,6 +351,8 @@ auth_log(struct ssh *ssh, int authentica
  	    extra != NULL ? ": " : "",
@@ -192,11 +188,9 @@ Index: b/auth.c
  	free(extra);
  	slog_set_auth_data(authenticated, method, authctxt->user);
  
-Index: b/auth2-pubkey.c
-===================================================================
---- b.orig/auth2-pubkey.c
+--- a/auth2-pubkey.c
 +++ b/auth2-pubkey.c
-@@ -722,7 +722,7 @@ check_authkey_line(struct ssh *ssh, stru
+@@ -723,7 +723,7 @@ check_authkey_line(struct ssh *ssh, stru
  	    (unsigned long long)key->cert->serial,
  	    sshkey_type(found), fp, loc);
  
@@ -205,7 +199,7 @@ Index: b/auth2-pubkey.c
   success:
  	if (finalopts == NULL)
  		fatal_f("internal error: missing options");
-@@ -885,6 +885,8 @@ user_cert_trusted_ca(struct ssh *ssh, st
+@@ -886,6 +886,8 @@ user_cert_trusted_ca(struct ssh *ssh, st
  		final_opts = NULL;
  	}
  	slog_set_cert_id(key->cert->key_id);

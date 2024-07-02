@@ -1,8 +1,6 @@
-Index: b/session.c
-===================================================================
---- b.orig/session.c
+--- a/session.c
 +++ b/session.c
-@@ -2049,6 +2049,8 @@ session_pty_req(struct ssh *ssh, Session
+@@ -2053,6 +2053,8 @@ session_pty_req(struct ssh *ssh, Session
  		return 0;
  	}
  	debug("session_pty_req: session %d alloc %s", s->self, s->tty);
@@ -11,7 +9,7 @@ Index: b/session.c
  
  	ssh_tty_parse_modes(ssh, s->ttyfd);
  
-@@ -2148,6 +2150,7 @@ session_shell_req(struct ssh *ssh, Sessi
+@@ -2152,6 +2154,7 @@ session_shell_req(struct ssh *ssh, Sessi
  
  	if ((r = sshpkt_get_end(ssh)) != 0)
  		sshpkt_fatal(ssh, r, "%s: parse packet", __func__);
@@ -19,7 +17,7 @@ Index: b/session.c
  	return do_exec(ssh, s, NULL) == 0;
  }
  
-@@ -2163,6 +2166,7 @@ session_exec_req(struct ssh *ssh, Sessio
+@@ -2167,6 +2170,7 @@ session_exec_req(struct ssh *ssh, Sessio
  		sshpkt_fatal(ssh, r, "%s: parse packet", __func__);
  
  	slog_set_command(command);
@@ -27,8 +25,6 @@ Index: b/session.c
  	success = do_exec(ssh, s, command) == 0;
  	free(command);
  	return success;
-Index: b/regress/session-req.sh
-===================================================================
 --- /dev/null
 +++ b/regress/session-req.sh
 @@ -0,0 +1,39 @@

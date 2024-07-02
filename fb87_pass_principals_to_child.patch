@@ -1,6 +1,4 @@
-Index: b/session.c
-===================================================================
---- b.orig/session.c
+--- a/session.c
 +++ b/session.c
 @@ -98,6 +98,7 @@
  #include "atomicio.h"
@@ -89,8 +87,6 @@ Index: b/session.c
  
    /* set LOG_SESSION_ID for child */
    child_set_env(&env, &envsize, "LOG_SESSION_ID", get_log_session_id());
-Index: b/regress/cert-princ-env.sh
-===================================================================
 --- /dev/null
 +++ b/regress/cert-princ-env.sh
 @@ -0,0 +1,129 @@

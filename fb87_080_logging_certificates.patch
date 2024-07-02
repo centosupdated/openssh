@@ -1,8 +1,6 @@
-Index: b/auth2-pubkey.c
-===================================================================
---- b.orig/auth2-pubkey.c
+--- a/auth2-pubkey.c
 +++ b/auth2-pubkey.c
-@@ -389,6 +389,10 @@ check_principals_line(struct ssh *ssh, c
+@@ -390,6 +390,10 @@ check_principals_line(struct ssh *ssh, c
  			continue;
  		debug3("%s: matched principal \"%.100s\"",
  		    loc, cert->principals[i]);
@@ -13,7 +11,7 @@ Index: b/auth2-pubkey.c
  		found = 1;
  		slog_set_principal(cp);
  	}
-@@ -432,6 +436,8 @@ process_principals(struct ssh *ssh, FILE
+@@ -433,6 +437,8 @@ process_principals(struct ssh *ssh, FILE
  			found_principal = 1;
  	}
  	free(line);
@@ -22,7 +20,7 @@ Index: b/auth2-pubkey.c
  	return found_principal;
  }
  
-@@ -710,7 +716,7 @@ check_authkey_line(struct ssh *ssh, stru
+@@ -711,7 +717,7 @@ check_authkey_line(struct ssh *ssh, stru
  	    &reason) != 0)
  		goto fail_reason;
  
@@ -31,7 +29,7 @@ Index: b/auth2-pubkey.c
  	    "signed by CA %s %s found at %s",
  	    key->cert->key_id,
  	    (unsigned long long)key->cert->serial,
-@@ -780,7 +786,7 @@ static int
+@@ -781,7 +787,7 @@ static int
  user_cert_trusted_ca(struct ssh *ssh, struct passwd *pw, struct sshkey *key,
      struct sshauthopt **authoptsp)
  {
@@ -40,7 +38,7 @@ Index: b/auth2-pubkey.c
  	const char *reason;
  	struct sshauthopt *principals_opts = NULL, *cert_opts = NULL;
  	struct sshauthopt *final_opts = NULL;
-@@ -796,11 +802,16 @@ user_cert_trusted_ca(struct ssh *ssh, st
+@@ -797,11 +803,16 @@ user_cert_trusted_ca(struct ssh *ssh, st
  	    options.fingerprint_hash, SSH_FP_DEFAULT)) == NULL)
  		return 0;
  
@@ -57,7 +55,7 @@ Index: b/auth2-pubkey.c
  		goto out;
  	}
  	/*
-@@ -851,6 +862,11 @@ user_cert_trusted_ca(struct ssh *ssh, st
+@@ -852,6 +863,11 @@ user_cert_trusted_ca(struct ssh *ssh, st
  		if ((final_opts = sshauthopt_merge(principals_opts,
  		    cert_opts, &reason)) == NULL) {
   fail_reason:
@@ -69,7 +67,7 @@ Index: b/auth2-pubkey.c
  			error("%s", reason);
  			auth_debug_add("%s", reason);
  			goto out;
-@@ -858,9 +874,10 @@ user_cert_trusted_ca(struct ssh *ssh, st
+@@ -859,9 +875,10 @@ user_cert_trusted_ca(struct ssh *ssh, st
  	}
  
  	/* Success */
@@ -83,7 +81,7 @@ Index: b/auth2-pubkey.c
  	    sshkey_type(key->cert->signature_key), ca_fp,
  	    options.trusted_user_ca_keys);
  	if (authoptsp != NULL) {
-@@ -875,6 +892,7 @@ user_cert_trusted_ca(struct ssh *ssh, st
+@@ -876,6 +893,7 @@ user_cert_trusted_ca(struct ssh *ssh, st
  	sshauthopt_free(final_opts);
  	free(principals_file);
  	free(ca_fp);
@@ -91,8 +89,6 @@ Index: b/auth2-pubkey.c
  	return ret;
  }
  
-Index: b/regress/cert-logging.sh
-===================================================================
 --- /dev/null
 +++ b/regress/cert-logging.sh
 @@ -0,0 +1,84 @@

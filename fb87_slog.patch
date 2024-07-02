@@ -1,7 +1,5 @@
-Index: openssh-8.7p1/slog.c
-===================================================================
 --- /dev/null
-+++ openssh-8.7p1/slog.c
++++ b/slog.c
 @@ -0,0 +1,619 @@
 +/*
 + * Copyright 2004-present Facebook. All Rights Reserved.
@@ -622,10 +620,8 @@ Index: openssh-8.7p1/slog.c
 +			return "Unknown session state";  // Should never happen
 +	}
 +}
-Index: openssh-8.7p1/servconf.c
-===================================================================
---- openssh-8.7p1.orig/servconf.c
-+++ openssh-8.7p1/servconf.c
+--- a/servconf.c
++++ b/servconf.c
 @@ -205,6 +205,9 @@ initialize_server_options(ServerOptions
  	options->disable_forwarding = -1;
  	options->expose_userauth_info = -1;
@@ -721,10 +717,8 @@ Index: openssh-8.7p1/servconf.c
  
  	/* other arguments */
  	for (i = 0; i < o->num_subsystems; i++)
-Index: openssh-8.7p1/auth2-pubkey.c
-===================================================================
---- openssh-8.7p1.orig/auth2-pubkey.c
-+++ openssh-8.7p1/auth2-pubkey.c
+--- a/auth2-pubkey.c
++++ b/auth2-pubkey.c
 @@ -66,6 +66,7 @@
  #include "monitor_wrap.h"
  #include "authfile.h"
@@ -757,11 +751,9 @@ Index: openssh-8.7p1/auth2-pubkey.c
  	ret = 1;
   out:
  	sshauthopt_free(principals_opts);
-Index: openssh-8.7p1/regress/test-exec.sh
-===================================================================
---- openssh-8.7p1.orig/regress/test-exec.sh
-+++ openssh-8.7p1/regress/test-exec.sh
-@@ -689,7 +689,7 @@ start_sshd ()
+--- a/regress/test-exec.sh
++++ b/regress/test-exec.sh
+@@ -690,7 +690,7 @@ start_sshd ()
  
  	trace "wait for sshd"
  	i=0;
@@ -770,10 +762,8 @@ Index: openssh-8.7p1/regress/test-exec.sh
  		i=`expr $i + 1`
  		sleep $i
  	done
-Index: openssh-8.7p1/session.c
-===================================================================
---- openssh-8.7p1.orig/session.c
-+++ openssh-8.7p1/session.c
+--- a/session.c
++++ b/session.c
 @@ -96,6 +96,8 @@
  #include "monitor_wrap.h"
  #include "sftp.h"
@@ -791,7 +781,7 @@ Index: openssh-8.7p1/session.c
  
  #ifdef SSH_AUDIT_EVENTS
  	if (s->command != NULL || s->command_handle != -1)
-@@ -1482,7 +1485,7 @@ do_setusercontext(struct passwd *pw)
+@@ -1486,7 +1489,7 @@ do_setusercontext(struct passwd *pw)
  			perror("unable to set user context (setuser)");
  			exit(1);
  		}
@@ -800,7 +790,7 @@ Index: openssh-8.7p1/session.c
  		 * FreeBSD's setusercontext() will not apply the user's
  		 * own umask setting unless running with the user's UID.
  		 */
-@@ -2159,6 +2162,7 @@ session_exec_req(struct ssh *ssh, Sessio
+@@ -2163,6 +2166,7 @@ session_exec_req(struct ssh *ssh, Sessio
  	    (r = sshpkt_get_end(ssh)) != 0)
  		sshpkt_fatal(ssh, r, "%s: parse packet", __func__);
  
@@ -808,15 +798,13 @@ Index: openssh-8.7p1/session.c
  	success = do_exec(ssh, s, command) == 0;
  	free(command);
  	return success;
-@@ -2869,4 +2873,3 @@ session_get_remote_name_or_ip(struct ssh
+@@ -2873,4 +2877,3 @@ session_get_remote_name_or_ip(struct ssh
  		remote = ssh_remote_ipaddr(ssh);
  	return remote;
  }
 -
-Index: openssh-8.7p1/log.h
-===================================================================
---- openssh-8.7p1.orig/log.h
-+++ openssh-8.7p1/log.h
+--- a/log.h
++++ b/log.h
 @@ -133,4 +133,6 @@ void	 sshlogdirect(LogLevel, int, const
  #define logdie_fr(r, ...)	sshlogdie(__FILE__, __func__, __LINE__, 1, SYSLOG_LEVEL_ERROR, ssh_err(r), __VA_ARGS__)
  #define sigdie_fr(r, ...)	sshsigdie(__FILE__, __func__, __LINE__, 1, SYSLOG_LEVEL_ERROR, ssh_err(r), __VA_ARGS__)
@@ -824,11 +812,9 @@ Index: openssh-8.7p1/log.h
 +void     do_log_slog_payload(const char *);
 +
  #endif
-Index: openssh-8.7p1/log.c
-===================================================================
---- openssh-8.7p1.orig/log.c
-+++ openssh-8.7p1/log.c
-@@ -529,3 +529,39 @@ sshlogdirect(LogLevel level, int forced,
+--- a/log.c
++++ b/log.c
+@@ -531,3 +531,39 @@ sshlogdirect(LogLevel level, int forced,
  	do_log(level, forced, NULL, fmt, args);
  	va_end(args);
  }
@@ -868,10 +854,8 @@ Index: openssh-8.7p1/log.c
 +	}
 +	errno = saved_errno;
 +}
-Index: openssh-8.7p1/slog.h
-===================================================================
 --- /dev/null
-+++ openssh-8.7p1/slog.h
++++ b/slog.h
 @@ -0,0 +1,41 @@
 +/*
 + * Copyright 2004-present Facebook. All Rights Reserved.
@@ -914,10 +898,8 @@ Index: openssh-8.7p1/slog.h
 +void	slog_log_session(void);
 +
 +#endif
-Index: openssh-8.7p1/sshd.c
-===================================================================
---- openssh-8.7p1.orig/sshd.c
-+++ openssh-8.7p1/sshd.c
+--- a/sshd.c
++++ b/sshd.c
 @@ -132,6 +132,8 @@
  #include "sk-api.h"
  #include "srclimit.h"
@@ -927,7 +909,7 @@ Index: openssh-8.7p1/sshd.c
  
  /* Re-exec fds */
  #define REEXEC_DEVCRYPTO_RESERVED_FD	(STDERR_FILENO + 1)
-@@ -2163,6 +2165,7 @@ main(int ac, char **av)
+@@ -2177,6 +2179,7 @@ main(int ac, char **av)
  	}
  	/* Reinitialize the log (because of the fork above). */
  	log_init(__progname, options.log_level, options.log_facility, log_stderr);
@@ -935,7 +917,7 @@ Index: openssh-8.7p1/sshd.c
  
  	if (FIPS_mode()) {
  		debug("FIPS mode initialized");
-@@ -2332,8 +2335,15 @@ main(int ac, char **av)
+@@ -2346,8 +2349,15 @@ main(int ac, char **av)
  	    rdomain == NULL ? "" : " rdomain \"",
  	    rdomain == NULL ? "" : rdomain,
  	    rdomain == NULL ? "" : "\"");
@@ -952,7 +934,7 @@ Index: openssh-8.7p1/sshd.c
  	/*
  	 * We don't want to listen forever unless the other side
  	 * successfully authenticates itself.  So we set up an alarm which is
-@@ -2655,6 +2665,7 @@ cleanup_exit(int i)
+@@ -2674,6 +2684,7 @@ cleanup_exit(int i)
  	if (in_cleanup)
  		_exit(i);
  	in_cleanup = 1;
@@ -960,10 +942,8 @@ Index: openssh-8.7p1/sshd.c
  	if (the_active_state != NULL && the_authctxt != NULL) {
  		do_cleanup(the_active_state, the_authctxt);
  		if (use_privsep && privsep_is_preauth &&
-Index: openssh-8.7p1/sshd_config
-===================================================================
---- openssh-8.7p1.orig/sshd_config
-+++ openssh-8.7p1/sshd_config
+--- a/sshd_config
++++ b/sshd_config
 @@ -33,6 +33,15 @@ Include /etc/ssh/sshd_config.d/*.conf
  # Logging
  #SyslogFacility AUTH
@@ -980,10 +960,8 @@ Index: openssh-8.7p1/sshd_config
  
  # Authentication:
  
-Index: openssh-8.7p1/auth-pam.c
-===================================================================
---- openssh-8.7p1.orig/auth-pam.c
-+++ openssh-8.7p1/auth-pam.c
+--- a/auth-pam.c
++++ b/auth-pam.c
 @@ -94,6 +94,7 @@ extern char *__progname;
  #include "auth-pam.h"
  #include "canohost.h"
@@ -992,7 +970,7 @@ Index: openssh-8.7p1/auth-pam.c
  #include "msg.h"
  #include "packet.h"
  #include "misc.h"
-@@ -1223,9 +1224,12 @@ do_pam_session(struct ssh *ssh)
+@@ -1210,9 +1211,12 @@ do_pam_session(struct ssh *ssh)
  	if (sshpam_err != PAM_SUCCESS)
  		fatal("PAM: failed to set PAM_CONV: %s",
  		    pam_strerror(sshpam_handle, sshpam_err));
@@ -1006,10 +984,8 @@ Index: openssh-8.7p1/auth-pam.c
  	else {
  		sshpam_session_open = 0;
  		auth_restrict_session(ssh);
-Index: openssh-8.7p1/servconf.h
-===================================================================
---- openssh-8.7p1.orig/servconf.h
-+++ openssh-8.7p1/servconf.h
+--- a/servconf.h
++++ b/servconf.h
 @@ -22,6 +22,8 @@
  
  #define MAX_SUBSYSTEMS		256	/* Max # subsystems. */
@@ -1032,10 +1008,8 @@ Index: openssh-8.7p1/servconf.h
  }       ServerOptions;
  
  /* Information about the incoming connection as used by Match */
-Index: openssh-8.7p1/regress/slog.sh
-===================================================================
 --- /dev/null
-+++ openssh-8.7p1/regress/slog.sh
++++ b/regress/slog.sh
 @@ -0,0 +1,59 @@
 +tid='structured log'
 +
@@ -1096,10 +1070,8 @@ Index: openssh-8.7p1/regress/slog.sh
 +
 +test_log_counts
 +test_json_valid
-Index: openssh-8.7p1/Makefile.in
-===================================================================
---- openssh-8.7p1.orig/Makefile.in
-+++ openssh-8.7p1/Makefile.in
+--- a/Makefile.in
++++ b/Makefile.in
 @@ -129,7 +129,7 @@ SSHDOBJS=sshd.o auth-rhosts.o auth-passw
  	monitor.o monitor_wrap.o auth-krb5.o \
  	auth2-gss.o gss-serv.o gss-serv-krb5.o kexgsss.o \
@@ -1118,10 +1090,8 @@ Index: openssh-8.7p1/Makefile.in
  	rm -rf autom4te.cache
  	rm -f regress/check-perm
  	rm -f regress/mkdtemp
-Index: openssh-8.7p1/auth.c
-===================================================================
---- openssh-8.7p1.orig/auth.c
-+++ openssh-8.7p1/auth.c
+--- a/auth.c
++++ b/auth.c
 @@ -76,6 +76,7 @@
  #include "ssherr.h"
  #include "compat.h"

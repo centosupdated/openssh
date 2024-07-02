@@ -1,6 +1,4 @@
-Index: b/sshd.c
-===================================================================
---- b.orig/sshd.c
+--- a/sshd.c
 +++ b/sshd.c
 @@ -1420,6 +1420,8 @@ server_accept_loop(struct ssh *ssh, int
  				    options.log_level,
@@ -11,9 +9,7 @@ Index: b/sshd.c
  				if (rexec_flag)
  					close(config_s[0]);
  				else {
-Index: b/log.c
-===================================================================
---- b.orig/log.c
+--- a/log.c
 +++ b/log.c
 @@ -410,17 +410,17 @@ do_log(LogLevel level, int force, const
  		tmp_handler(level, force, fmtbuf, log_handler_ctx);
@@ -71,8 +67,6 @@ Index: b/log.c
  sshsigdie(const char *file, const char *func, int line, int showfunc,
      LogLevel level, const char *suffix, const char *fmt, ...)
  {
-Index: b/regress/session-id.sh
-===================================================================
 --- /dev/null
 +++ b/regress/session-id.sh
 @@ -0,0 +1,23 @@
@@ -99,9 +93,7 @@ Index: b/regress/session-id.sh
 +if [ $line_count != $stable_id_count ]; then
 +	fail 'Mismatching session ids found'
 +fi
-Index: b/log.h
-===================================================================
---- b.orig/log.h
+--- a/log.h
 +++ b/log.h
 @@ -68,6 +68,9 @@ const char *	log_level_name(LogLevel);
  void	 set_log_handler(log_handler_fn *, void *);
@@ -113,9 +105,7 @@ Index: b/log.h
  void	 sshlog(const char *, const char *, int, int,
      LogLevel, const char *, const char *, ...)
      __attribute__((format(printf, 7, 8)));
-Index: b/session.c
-===================================================================
---- b.orig/session.c
+--- a/session.c
 +++ b/session.c
 @@ -1256,6 +1256,10 @@ do_setup_env(struct ssh *ssh, Session *s
  		child_set_env(&env, &envsize, "SSH_ORIGINAL_COMMAND",

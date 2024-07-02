@@ -1,8 +1,6 @@
-Index: b/sshkey.h
-===================================================================
---- b.orig/sshkey.h
+--- a/sshkey.h
 +++ b/sshkey.h
-@@ -106,7 +106,7 @@ enum sshkey_private_format {
+@@ -109,7 +109,7 @@ enum sshkey_private_format {
  /* key is stored in external hardware */
  #define SSHKEY_FLAG_EXT		0x0001
  

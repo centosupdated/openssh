@@ -1,6 +1,4 @@
-Index: b/channels.c
-===================================================================
---- b.orig/channels.c
+--- a/channels.c
 +++ b/channels.c
 @@ -3774,6 +3774,7 @@ int
  channel_setup_remote_fwd_listener(struct ssh *ssh, struct Forward *fwd,
@@ -37,7 +35,7 @@ Index: b/channels.c
  }
  
  /*
-@@ -4593,7 +4603,7 @@ x11_create_display_inet(struct ssh *ssh,
+@@ -4591,7 +4601,7 @@ x11_create_display_inet(struct ssh *ssh,
  				if ((errno != EINVAL) && (errno != EAFNOSUPPORT)
  #ifdef EPFNOSUPPORT
  				    && (errno != EPFNOSUPPORT)
