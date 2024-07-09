@@ -51,8 +51,8 @@
 
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
-%global openssh_rel 38
-%global hyperscale_rel 9
+%global openssh_rel 43
+%global hyperscale_rel 1
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -79,8 +79,8 @@ Source15: sshd-keygen.target
 Source16: ssh-agent.service
 Source17: openssh-systemd-sysusers.conf
 Source18: openssh-server-systemd-sysusers.conf
-%if 0%{?facebook} && 0%{?use_quilt}
 Source19: series
+%if 0%{?facebook} && 0%{?use_quilt}
 BuildRequires: quilt
 %endif
 
@@ -93,6 +93,8 @@ Patch100: openssh-6.7p1-coverity.patch
 Patch200: openssh-7.6p1-audit.patch
 # Audit race condition in forked child (#1310684)
 Patch201: openssh-7.1p2-audit-race-condition.patch
+# Correctly audit hostname and IP address
+Patch202: openssh-8.7p1-audit-hostname.patch
 
 # --- pam_ssh-agent ---
 # make it build reusing the openssh sources
@@ -122,9 +124,7 @@ Patch502: openssh-6.6p1-keycat.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1644
 Patch601: openssh-6.6p1-allow-ip-opts.patch
 #https://bugzilla.mindrot.org/show_bug.cgi?id=1893 (WONTFIX)
-%if ! 0%{?facebook}
 Patch604: openssh-6.6p1-keyperm.patch
-%endif
 #(drop?) https://bugzilla.mindrot.org/show_bug.cgi?id=1925
 Patch606: openssh-5.9p1-ipv6man.patch
 #?
@@ -299,14 +299,10 @@ Patch1017: openssh-9.4p2-limit-delay.patch
 Patch1018: openssh-9.6p1-CVE-2023-48795.patch
 #upstream commit 7ef3787c84b6b524501211b11a26c742f829af1a
 Patch1019: openssh-9.6p1-CVE-2023-51385.patch
+#upstream commit 96faa0de6c673a2ce84736eba37fc9fb723d9e5c
+Patch1020: openssh-8.7p1-sigpipe.patch
+Patch1021: openssh-9.8p1-upstream-cve-2024-6387.patch
 
-# temporary CVE-2024-6387 fix; drop when rebasing on patched c9s
-Patch1020: openssh-8.7p1-CVE-2024-6387.patch
-
-# c9s specific logic factored out of openssh-7.7p1-fips.patch
-Patch2000: openssh-7.7p1-fips-warning.patch
-
-%if 0%{?facebook} && !0%{?use_quilt}
 # Add a unique log session identifier to output messages for
 # each sshd process and its children.
 Patch2010: fb87_log_session_id.patch
@@ -333,7 +329,6 @@ Patch2018: fb87_pass_principals_to_child.patch
 # Log extra authentication information to the auth_info structured
 # logging field, and add tests for pubkey and cert auth.
 Patch2019: fb87_log_auth_info.patch
-%endif
 
 License: BSD
 Requires: /sbin/nologin
@@ -526,20 +521,14 @@ popd
 %patch980 -p1 -b .sftpdirs
 %patch981 -p1 -b .scp-sftpdirs
 %patch982 -p1 -b .minrsabits
-%if 0%{?rhel} > 8
-# This patch results in build failures on el8
 %patch983 -p1 -b .evpgenrsa
-%endif
 %patch984 -p1 -b .ibmca
 %patch986 -p1 -b .91cleanup
 
 %patch200 -p1 -b .audit
 %patch201 -p1 -b .audit-race
+%patch202 -p1 -b .audit-hostname
 %patch700 -p1 -b .fips
-%if 0%{?rhel} > 8
-# This patch is based onto evpgenrsa and doesn't apply cleanly without it
-%patch2000 -p1 -b .fips-warning
-%endif
 
 %patch1000 -p1 -b .minimize-sha1-use
 %patch1001 -p1 -b .scp-clears-file
@@ -566,8 +555,8 @@ popd
 %patch1017 -p1 -b .limitdelay
 %patch1018 -p1 -b .cve-2023-48795
 %patch1019 -p1 -b .cve-2023-51385
-
-%patch1020 -p1 -b .cve-2024-6387
+%patch1020 -p1 -b .earlypipe
+%patch1021 -p1 -b .cve-2024-6387
 
 %if 0%{?facebook} && !0%{?use_quilt}
 %patch2010 -p1 -b .log_session_id
@@ -873,6 +862,33 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Tue Jul 09 2024 Michel Lind <salimma@centosproject.org> - 8.7p1-43.1 + 0.10.4-5.7
+- Merge new changes from upstream
+- Drop old EL8 workarounds
+- Make sure source RPM always contains all sources and patches
+
+* Tue Jul 09 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-43
+- Possible remote code execution due to a race condition (CVE-2024-6409)
+  Resolves: RHEL-45741
+
+* Thu Jul 04 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-42
+- Possible remote code execution due to a race condition (CVE-2024-6387)
+  Resolves: RHEL-45348
+
+* Mon Jun 03 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-41
+- Fix ssh multiplexing connect timeout processing
+  Resolves: RHEL-37748
+
+* Thu May 02 2024 Zoltan Fridrich <zfridric@redhat.com> - 8.7p1-40
+- Correctly audit hostname and IP address
+  Resolves: RHEL-22316
+- Make default key sizes configurable in sshd-keygen
+  Resolves: RHEL-26454
+
+* Wed Apr 24 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 8.7p1-39
+- Use FIPS-compatible API for key derivation
+  Resolves: RHEL-32809
+
 * Tue Jul 02 2024 Michel Lind <salimma@centosproject.org> - 8.7p1-38.9 + 0.10.4-5.7
 - Fix CVE-2024-6387 (regreSSHion)
 - Refresh Facebook patches
