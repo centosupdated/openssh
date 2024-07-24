@@ -14,7 +14,7 @@
   plan:
     import:
       url: https://pkgs.devel.redhat.com/git/tests/openssh
-      name: /Plans/ci/fips-enabled-buildroot-enabled
+      name: /Plans/ci/fips-disabled-buildroot-disabled
 
 /fips-enabled-buildroot-disabled:
   plan:
