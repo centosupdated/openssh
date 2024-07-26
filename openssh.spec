@@ -39,7 +39,7 @@
 %{?static_openssl:%global static_libcrypto 1}
 
 %global openssh_ver 9.8p1
-%global openssh_rel 1
+%global openssh_rel 2
 
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
@@ -653,11 +653,15 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Fri Jul 26 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-2.0
+- Temporary disabling self-test
+  Related: RHEL-42635
+- Change ssh-keygen defaults in FIPS mode
+  Resolves: RHEL-37324
+
 * Thu Jul 25 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-1.0
 - Rebase OpenSSH to 9.8p1
   Resolves: RHEL-42635
-- Temporary disabling self-test
-  Related: RHEL-42635
 
 * Fri Jul 12 2024 Zoltan Fridrich <zfridric@redhat.com> - 9.6p1-1.5
 - Build OpenSSH without ENGINE API
