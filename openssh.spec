@@ -658,6 +658,8 @@ test -f %{sysconfig_anaconda} && \
   Related: RHEL-42635
 - Change ssh-keygen defaults in FIPS mode
   Resolves: RHEL-37324
+- Use FIPS-compatible API for key derivation RHEL-10
+  Resolves: RHEL-43592
 
 * Thu Jul 25 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-1.0
 - Rebase OpenSSH to 9.8p1
