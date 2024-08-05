@@ -474,7 +474,7 @@ popd
 %endif
 
 %check
-#%{SOURCE22} %{SOURCE23}  # ./parallel_tests.sh parallel_tests.Makefile
+%{SOURCE22} %{SOURCE23}  # ./parallel_tests.sh parallel_tests.Makefile
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -656,6 +656,8 @@ test -f %{sysconfig_anaconda} && \
 * Mon Aug 05 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-3
 - sshd doesn't propose to enter password again when a non-existing user is specified
   Resolves: RHEL-11981
+- Reenabling self-test on rpm build
+  Related: RHEL-42635
 
 * Fri Jul 26 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-2.0
 - Temporary disabling self-test
