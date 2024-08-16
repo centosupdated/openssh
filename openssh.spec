@@ -39,7 +39,7 @@
 %{?static_openssl:%global static_libcrypto 1}
 
 %global openssh_ver 9.8p1
-%global openssh_rel 3
+%global openssh_rel 4
 
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
@@ -653,6 +653,10 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Fri Aug 16 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-4
+- Address SAST scan issues
+  Resolves: RHEL-36766
+
 * Mon Aug 05 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-3
 - sshd doesn't propose to enter password again when a non-existing user is specified
   Resolves: RHEL-11981
