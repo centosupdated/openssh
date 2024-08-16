@@ -656,6 +656,8 @@ test -f %{sysconfig_anaconda} && \
 * Fri Aug 16 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-4
 - Address SAST scan issues
   Resolves: RHEL-36766
+- Remove obsoleted patches
+  Related: RHEL-42635
 
 * Mon Aug 05 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-3
 - sshd doesn't propose to enter password again when a non-existing user is specified
