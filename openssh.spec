@@ -658,6 +658,8 @@ test -f %{sysconfig_anaconda} && \
   Related: RHEL-42635
 - Add missing gsskeyex authentication method
   Related: RHEL-42635
+- "publickey-hostbound@openssh.com" extension makes no sense with GSS
+  Related: RHEL-42635
 
 * Fri Aug 16 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-4
 - Address SAST scan issues
