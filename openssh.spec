@@ -202,9 +202,6 @@ Patch1014: openssh-8.7p1-nohostsha1proof.patch
 
 Patch1015: openssh-9.6p1-pam-rhost.patch
 
-Patch1016: openssh-9.8p1-gsskex-regression.patch
-Patch1017: openssh-9.8p1-gsskeyex-authmethod.patch
-
 License: BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND sprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 Requires: /sbin/nologin
 
@@ -381,9 +378,6 @@ gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
 %patch -P 1015 -p1 -b .pam-rhost
 
 %patch -P 100 -p1 -b .coverity
-
-%patch -P 1016 -p1 -b .gss-regression
-%patch -P 1017 -p1 -b .gsskeyex-authmethod
 
 autoreconf
 
