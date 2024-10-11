@@ -662,6 +662,8 @@ test -f %{sysconfig_anaconda} && \
   Resolves: RHEL-60564
 - Separate ssh-keysign to a dedicated package
   Resolves: RHEL-62112
+- Use FIPS KEX defaults in FIPS mode
+  Resolves: RHEL-58986
 
 * Mon Sep 16 2024 Dmitry Belyavskiy <dbelyavs@redhat.com> - 9.8p1-6
 - rebuilt
