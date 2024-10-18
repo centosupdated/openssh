@@ -1,17 +1,19 @@
 diff -up openssh-8.7p1/ssh.c.xxx openssh-8.7p1/ssh.c
 --- openssh-8.7p1/ssh.c.xxx	2024-09-11 14:24:06.711088878 +0200
 +++ openssh-8.7p1/ssh.c	2024-09-11 14:35:12.883765718 +0200
-@@ -175,6 +175,14 @@ extern int muxserver_sock;
+@@ -175,6 +175,16 @@ extern int muxserver_sock;
  extern u_int muxclient_command;
  
  /* Prints a help message to the user.  This function never returns. */
 +static void
 +redhat_usage(void)
 +{
++    if(isatty(fileno(stderr))) {
 +	fprintf(stderr,
 +"\nYou can find some explanations for typical errors at this link:\n"
 +"	    https://red.ht/support_rhel_ssh\n"
 +	);
++    }
 +}
  
  static void
