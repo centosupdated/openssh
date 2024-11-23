@@ -5,6 +5,10 @@
 %global WITH_SELINUX 0
 %endif
 
+# Useful development mode for porting patches from
+# a different release
+%global use_quilt 0
+
 %global _hardened_build 1
 
 # Do we want to disable building of gnome-askpass? (1=yes 0=no)
@@ -40,6 +44,8 @@
 
 %global openssh_ver 9.9p1
 %global openssh_rel 4
+%global hyperscale_rel 1
+
 
 Summary: An open source implementation of SSH protocol version 2
 Name: openssh
@@ -65,6 +71,10 @@ Source20: ssh-host-keys-migration.sh
 Source21: ssh-host-keys-migration.service
 Source22: parallel_test.sh
 Source23: parallel_test.Makefile
+Source24: series
+%if 0%{?facebook} && 0%{?use_quilt}
+BuildRequires: quilt
+%endif
 
 #https://bugzilla.mindrot.org/show_bug.cgi?id=2581
 Patch100: openssh-6.7p1-coverity.patch
@@ -199,6 +209,33 @@ Patch1018: openssh-8.7p1-openssl-log.patch
 # upstream cf3e48ee8ba1beeccddd2f203b558fa102be67a2
 # upstream 0c3927c45f8a57b511c874c4d51a8c89414f74ef
 Patch1019: openssh-9.9p1-mlkembe.patch
+
+# Add a unique log session identifier to output messages for
+# each sshd process and its children.
+Patch2010: fb87_log_session_id.patch
+# Add structured logging
+Patch2011: fb87_slog.patch
+# Add a log entry when a session is started over a local forward port.
+Patch2012: fb87_log_port_forwards.patch
+# Add a log line when a session is started over a reverse port forward.
+Patch2013: fb87_070_logging_reverse_port_forward.patch
+# Increase ssh cert max principals from 256 to 1024.
+Patch2014: fb87_810_increase_ssh_cert_max_principals.patch
+# Output a line in the logs showing the command run, or shell request
+# and the user.
+Patch2015: fb87_090_logging_shell_cmd_pty.patch
+# Output a line in the logs showing which principal was matched when
+# certificate authentication was used.
+Patch2016: fb87_080_logging_certificates.patch
+# Add verbose logging for setting env variables.
+Patch2017: fb87_log_accept_env.patch
+# Set an environment variable SSH_CERT_PRINCIPALS in the child process
+# to be the full principal list of a user's SSH certificate when forced
+# command is present and the user is authenticated by the certificate.
+Patch2018: fb87_pass_principals_to_child.patch
+# Log extra authentication information to the auth_info structured
+# logging field, and add tests for pubkey and cert auth.
+Patch2019: fb87_log_auth_info.patch
 
 License: BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND sprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 Requires: /sbin/nologin
@@ -385,6 +422,24 @@ gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
 %patch -P 1019 -p1 -b .mlkembe
 
 %patch -P 100 -p1 -b .coverity
+
+%if 0%{?facebook} && !0%{?use_quilt}
+%patch -P 2010 -p1 -b .log_session_id
+%patch -P 2011 -p1 -b .slog
+%patch -P 2012 -p1 -b .log_port_forwards
+%patch -P 2013 -p1 -b .logging_reverse_port_forward
+%patch -P 2014 -p1 -b .increase_ssh_cert_max_principals
+%patch -P 2015 -p1 -b .logging_shell_cmd_pty
+%patch -P 2016 -p1 -b .logging_certificates
+%patch -P 2017 -p1 -b .log_accept_env
+%patch -P 2018 -p1 -b .pass_principals_to_child
+%patch -P 2019 -p1 -b .log_auth_info
+%endif
+
+%if 0%{?facebook} && 0%{?use_quilt}
+ln -sf %{_sourcedir} patches
+quilt push -a
+%endif
 
 autoreconf
 
@@ -662,6 +717,9 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Fri Nov 22 2024 Vishal Mishra <vishalmishra@meta.com> 9.9p1-4.1
+- Merge fb patches to c10s to create c10s-sig-hyperscale
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 9.9p1-4.1
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018

@@ -64,3 +64,6 @@ pam_ssh_agent_auth-0.9.2.tar.bz2
 /openssh-9.8p1.tar.gz.asc
 /openssh-9.9p1.tar.gz
 /openssh-9.9p1.tar.gz.asc
+.pc
+BUILD
+patches

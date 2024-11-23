@@ -1,0 +1,10 @@
+fb87_log_session_id.patch
+fb87_slog.patch
+fb87_log_port_forwards.patch
+fb87_070_logging_reverse_port_forward.patch
+fb87_810_increase_ssh_cert_max_principals.patch
+fb87_090_logging_shell_cmd_pty.patch
+fb87_080_logging_certificates.patch
+fb87_log_accept_env.patch
+fb87_pass_principals_to_child.patch
+fb87_log_auth_info.patch
