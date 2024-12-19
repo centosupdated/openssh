@@ -44,7 +44,7 @@
 
 %global openssh_ver 9.9p1
 %global openssh_rel 4
-%global hyperscale_rel 1
+%global hyperscale_rel 2
 
 
 Summary: An open source implementation of SSH protocol version 2
@@ -236,6 +236,8 @@ Patch2018: fb87_pass_principals_to_child.patch
 # Log extra authentication information to the auth_info structured
 # logging field, and add tests for pubkey and cert auth.
 Patch2019: fb87_log_auth_info.patch
+# Detect webauthn-sk-ecdsa signatures based on signature format.
+Patch2020: fb87_sk_ecdsa_webauthn.patch
 
 License: BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND sprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 Requires: /sbin/nologin
@@ -434,6 +436,7 @@ gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
 %patch -P 2017 -p1 -b .log_accept_env
 %patch -P 2018 -p1 -b .pass_principals_to_child
 %patch -P 2019 -p1 -b .log_auth_info
+%patch -P 2020 -p1 -b .sk_ecdsa_webauthn
 %endif
 
 %if 0%{?facebook} && 0%{?use_quilt}
@@ -717,6 +720,9 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Thu Dec 19 2024 Ben Homer <bmhomer13@gmail.com> 9.9p1-4.2
+-  Allow webauthn-sk-ecdsa signatures to be detected based on format
+
 * Fri Nov 22 2024 Vishal Mishra <vishalmishra@meta.com> 9.9p1-4.1
 - Merge fb patches to c10s to create c10s-sig-hyperscale
 
