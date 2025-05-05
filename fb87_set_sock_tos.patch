@@ -1,0 +1,18 @@
+Index: openssh-8.7p1/sshd.c
+===================================================================
+--- openssh-8.7p1.orig/sshd.c
++++ openssh-8.7p1/sshd.c
+@@ -1155,6 +1155,13 @@ listen_on_addrs(struct listenaddr *la)
+ 		if (ai->ai_family == AF_INET6)
+ 			sock_set_v6only(listen_sock);
+ 
++		/*
++		 * Set the default TOS for the socket to interactive.
++		 * It can be downgraded later to the bulk QOS if necesary in do_exec
++		 */
++		if (options.ip_qos_interactive != INT_MAX)
++			set_sock_tos(listen_sock, options.ip_qos_interactive);
++
+ 		debug("Bind to port %s on %s.", strport, ntop);
+ 
+ 		/* Bind the socket to the desired port. */

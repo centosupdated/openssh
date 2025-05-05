@@ -52,7 +52,7 @@
 # Do not forget to bump pam_ssh_agent_auth release if you rewind the main package release to 1
 %global openssh_ver 8.7p1
 %global openssh_rel 43
-%global hyperscale_rel 3
+%global hyperscale_rel 4
 %global pam_ssh_agent_ver 0.10.4
 %global pam_ssh_agent_rel 5
 
@@ -331,6 +331,8 @@ Patch2018: fb87_pass_principals_to_child.patch
 Patch2019: fb87_log_auth_info.patch
 # Detect webauthn-sk-ecdsa signatures based on signature format.
 Patch2020: fb87_sk_ecdsa_webauthn.patch
+# Fix default TOS for sockets being unset
+Patch2021: fb87_set_sock_tos.patch
 
 License: BSD
 Requires: /sbin/nologin
@@ -570,6 +572,7 @@ popd
 %patch2018 -p1 -b .pass_principals_to_child
 %patch2019 -p1 -b .log_auth_info
 %patch2020 -p1 -b .sk_ecdsa_webauthn
+%patch2021 -p1 -b .set_sock_tos
 %endif
 
 %if 0%{?facebook} && 0%{?use_quilt}
@@ -863,6 +866,9 @@ test -f %{sysconfig_anaconda} && \
 %endif
 
 %changelog
+* Mon May 05 2025 Richard Ross <richardross@meta.com> - 8.7p1-43.4 + 0.10.4-5.4
+- Patch SSHD to default socket TOS to Interactive.
+
 * Thu Dec 19 2024 Ben Homer <bmhomer13@gmail.com> - 8.7p1-43.3 + 0.10.4-5.3
 - Allow webauthn-sk-ecdsa signatures to be detected based on format
 
