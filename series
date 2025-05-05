@@ -9,4 +9,5 @@ fb87_log_accept_env.patch
 fb87_pass_principals_to_child.patch
 fb87_log_auth_info.patch
 fb87_sk_ecdsa_webauthn.patch
+fb87_set_sock_tos.patch
 
