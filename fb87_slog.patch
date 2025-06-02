@@ -2,7 +2,7 @@ Index: openssh-9.9p1/slog.c
 ===================================================================
 --- /dev/null
 +++ openssh-9.9p1/slog.c
-@@ -0,0 +1,619 @@
+@@ -0,0 +1,686 @@
 +/*
 + * Copyright 2004-present Facebook. All Rights Reserved.
 + */
@@ -24,6 +24,9 @@ Index: openssh-9.9p1/slog.c
 +#include "misc.h"
 +#include "servconf.h"
 +#include "xmalloc.h"
++#include "sshbuf.h"
++#include "monitor.h"
++#include "msg.h"
 +
 +typedef struct Structuredlogctxt Structuredlogctxt;
 +
@@ -622,6 +625,70 @@ Index: openssh-9.9p1/slog.c
 +			return "Unknown session state";  // Should never happen
 +	}
 +}
++
++/* Ship data between the sshd and sshd-session process */
++void slog_send_state(struct monitor *pmonitor)
++{
++  struct sshbuf *m = NULL;
++  /* Just in case, make sure we have initialized data first */
++  if(slogctxt == NULL)
++    slog_init();
++  /* This null check is needed because we only send the state if
++   * we're actually using structured logging
++   */
++  if(slogctxt != NULL) {
++    if ((m = sshbuf_new()) == NULL) {
++      fatal("%s: sshbuf_new failed", __func__);
++    }
++    /* Send data across the wire in length:data format */
++    sshbuf_put_string(m, slogctxt, sizeof(Structuredlogctxt));
++    ssh_msg_send(pmonitor->m_sendfd, 0, m);
++    sshbuf_free(m);
++  }
++}
++
++/* Ship data between the sshd and sshd-session process */
++void slog_recv_state(struct monitor *pmonitor)
++{
++  struct sshbuf *m = NULL;
++  size_t plen = 0;
++  u_char ver = 0;
++  int r;
++  /* Just in case, make sure we have initialized data first */
++  if(slogctxt == NULL)
++    slog_init();
++  /* This null check is needed because we only send the state if
++   * we're actually using structured logging
++   */
++  if(slogctxt != NULL) {
++    if ((m = sshbuf_new()) == NULL) {
++      fatal("%s: sshbuf_new failed", __func__);
++    }
++    if (ssh_msg_recv(pmonitor->m_recvfd, m) == -1) {
++      fatal("%s: ssh_msg_recv failed", __func__);
++    }
++    /* get version first! */
++    if ((r = sshbuf_get_u8(m, &ver)) != 0)
++      fatal("%s: buffer error: %s", __func__, ssh_err(r));
++
++    /* sshbuf_get_string(m, &bufstring, &plen);
++     * that feels like it should be working code, but for some reason, it
++     * isn't working reliably
++     */
++
++    /* Get length then check that it matches our struct! */
++    sshbuf_get_u32(m, &plen);
++    if(plen != sizeof(Structuredlogctxt))
++      fatal("%s: incorrect size for slog data %d!", __func__, plen);
++    /* Finally grab the data */
++    if(r = sshbuf_get(m, slogctxt, plen) != 0)
++    {
++      fatal("failed sshbuf_get r=%d\n", r);
++    }
++
++    sshbuf_free(m);
++  }
++}
 Index: openssh-9.9p1/servconf.c
 ===================================================================
 --- openssh-9.9p1.orig/servconf.c
@@ -867,12 +934,14 @@ Index: openssh-9.9p1/slog.h
 ===================================================================
 --- /dev/null
 +++ openssh-9.9p1/slog.h
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,47 @@
 +/*
 + * Copyright 2004-present Facebook. All Rights Reserved.
 + */
 +#ifndef USE_SLOG
 +#define USE_SLOG
++
++#include "monitor.h"
 +
 +#define SLOG_STRING_LEN        100
 +#define SLOG_MEDIUM_STRING_LEN 1000
@@ -907,6 +976,10 @@ Index: openssh-9.9p1/slog.h
 +// loggers
 +void	slog_exit_handler(void);
 +void	slog_log_session(void);
++
++// state xfer
++void slog_recv_state(struct monitor *pmonitor);
++void slog_send_state(struct monitor *pmonitor);
 +
 +#endif
 Index: openssh-9.9p1/sshd.c
@@ -1165,3 +1238,39 @@ Index: openssh-9.9p1/auth2-pubkeyfile.c
  	}
  	debug2_f("%s: processed %lu/%lu lines", file, nonblank, linenum);
  	free(line);
+--- openssh-9.9p1-orig/sshd-session.c	2025-06-02 09:47:55.247229608 -0700
++++ openssh-9.9p1/sshd-session.c	2025-06-02 09:54:43.509019880 -0700
+@@ -111,6 +111,7 @@
+ #include "sk-api.h"
+ #include "srclimit.h"
+ #include "dh.h"
++#include "slog.h"
+ 
+ /* Re-exec fds */
+ #define REEXEC_DEVCRYPTO_RESERVED_FD	(STDERR_FILENO + 1)
+@@ -499,6 +500,7 @@ privsep_postauth(struct ssh *ssh, Authct
+ 		verbose("User child is on pid %ld", (long)pmonitor->m_pid);
+ 		sshbuf_reset(loginmsg);
+ 		monitor_clear_keystate(ssh, pmonitor);
++    slog_send_state(pmonitor);
+ 		monitor_child_postauth(ssh, pmonitor);
+ 
+ 		/* NEVERREACHED */
+@@ -506,6 +508,7 @@ privsep_postauth(struct ssh *ssh, Authct
+ 	}
+ 
+ 	/* child */
++  slog_recv_state(pmonitor);
+ 
+ 	close(pmonitor->m_sendfd);
+ 	pmonitor->m_sendfd = -1;
+@@ -1401,6 +1404,9 @@ main(int ac, char **av)
+ 	    rdomain == NULL ? "" : " rdomain \"",
+ 	    rdomain == NULL ? "" : rdomain,
+ 	    rdomain == NULL ? "" : "\"");
++  slog_init();
++  slog_set_connection(remote_ip, remote_port, laddr, ssh_local_port(ssh), get_log_session_id());
++  slog_log_session();
+ 	free(laddr);
+ 
+ 	/*

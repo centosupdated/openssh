@@ -723,6 +723,10 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Mon Jun 02 2025 Jaymz Julian<jaymzjulian@meta.com> - 9.9p1-4.4
+- Fix an issue where structured logging wasn't always working when
+  used on centos10 due to not being initialized in sshd-session.c
+
 * Mon May 05 2025 Richard Ross <richardross@meta.com> - 9.9p1-4.3
 - Patch SSHD to default socket TOS to Interactive.
 
