@@ -44,7 +44,7 @@
 
 %global openssh_ver 9.9p1
 %global openssh_rel 4
-%global hyperscale_rel 3
+%global hyperscale_rel 4
 
 
 Summary: An open source implementation of SSH protocol version 2
