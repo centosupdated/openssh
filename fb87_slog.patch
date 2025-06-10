@@ -651,7 +651,7 @@ Index: openssh-9.9p1/slog.c
 +void slog_recv_state(struct monitor *pmonitor)
 +{
 +  struct sshbuf *m = NULL;
-+  size_t plen = 0;
++  u_int32_t plen = 0;
 +  u_char ver = 0;
 +  int r;
 +  /* Just in case, make sure we have initialized data first */
