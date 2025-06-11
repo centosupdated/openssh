@@ -43,7 +43,7 @@
 %{?static_openssl:%global static_libcrypto 1}
 
 %global openssh_ver 9.9p1
-%global openssh_rel 5
+%global openssh_rel 4
 %global hyperscale_rel 5
 
 
@@ -723,6 +723,9 @@ test -f %{sysconfig_anaconda} && \
 %attr(0755,root,root) %{_libdir}/sshtest/sk-dummy.so
 
 %changelog
+* Wed Jun 11 2025 Jaymz Julian<jaymzjulian@meta.com> - 9.9p1-4.5
+- Added a missing call to slog_exit_handler in the sshd-session exit handler,
+  fixing the issue where Session Closed logs would not be produced
 * Mon Jun 02 2025 Jaymz Julian<jaymzjulian@meta.com> - 9.9p1-4.4
 - Fix an issue where structured logging wasn't always working when
   used on centos10 due to not being initialized in sshd-session.c
