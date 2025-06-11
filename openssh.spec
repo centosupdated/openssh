@@ -43,8 +43,8 @@
 %{?static_openssl:%global static_libcrypto 1}
 
 %global openssh_ver 9.9p1
-%global openssh_rel 4
-%global hyperscale_rel 4
+%global openssh_rel 5
+%global hyperscale_rel 5
 
 
 Summary: An open source implementation of SSH protocol version 2

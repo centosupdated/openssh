@@ -1274,3 +1274,11 @@ Index: openssh-9.9p1/auth2-pubkeyfile.c
  	free(laddr);
  
  	/*
+@@ -1700,6 +1706,7 @@
+ 	if (in_cleanup)
+ 		_exit(i);
+ 	in_cleanup = 1;
++  slog_exit_handler();
+ 	extern int auth_attempted; /* monitor.c */
+ 
+ 	if (the_active_state != NULL && the_authctxt != NULL) {
